@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENG31 1001 | Engineering Materials — สรุปเตรียมสอบครบทั้ง 10 บท</title>
+
+  <!-- Google Fonts: Prompt (Headings), Sarabun (Body), JetBrains Mono (Codes/Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Prompt:wght@500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (Modern Engineering Academic)
+       ========================================================================== */
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --primary: #0F172A;
+      --primary-soft: #1E293B;
+      --secondary: #0D9488;
+      --secondary-bg: #F0FDFA;
+      --secondary-border: #99F6E4;
+      --accent: #D97706;
+      --accent-bg: #FFFBEB;
+      --accent-border: #FDE68A;
+      --indigo: #4F46E5;
+      --indigo-bg: #EEF2FF;
+      --indigo-border: #C7D2FE;
+      --danger: #DC2626;
+      --text: #1E293B;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --sidebar-w: 300px;
+      --font-head: 'Prompt', system-ui, sans-serif;
+      --font-body: 'Sarabun', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-head); color: var(--primary); line-height: 1.35; margin-top: 0; }
+    p { margin: 0 0 0.85rem 0; }
+    ul, ol { margin: 0 0 0.85rem 0; padding-left: 1.35rem; }
+    li { margin-bottom: 0.35rem; }
+    strong { color: var(--primary); font-weight: 700; }
+    code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+
+    /* ==========================================================================
+       2. NATIVE HTML/CSS MATHEMATICAL TYPOGRAPHY (Zero External JS Libraries)
+       ========================================================================== */
+    .math-inline {
+      font-family: var(--font-math);
+      font-size: 1.07em;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .math-var { font-family: var(--font-math); font-style: italic; font-weight: 600; }
+    .math-block {
+      font-family: var(--font-math);
+      font-size: 1.1em;
+      color: var(--primary);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem 1rem;
+      margin: 0.5rem 0;
+      overflow-x: auto;
+      line-height: 1.85;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22em;
+      font-size: 0.92em;
+      line-height: 1.2;
+    }
+    .frac .num { padding: 0 0.28em 0.1em; border-bottom: 1.5px solid var(--primary); text-align: center; }
+    .frac .den { padding: 0.12em 0.28em 0; text-align: center; }
+    .sqrt { display: inline-flex; align-items: baseline; white-space: nowrap; }
+    .sqrt-sign { font-family: var(--font-math); font-size: 1.14em; margin-right: 0.04em; }
+    .radicand { border-top: 1.4px solid var(--primary); padding: 0.04em 0.16em 0 0.1em; }
+    .overline { text-decoration: overline; }
+    .chem { font-family: var(--font-body); font-weight: 600; color: var(--primary); white-space: nowrap; }
+
+    .formula-box {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid var(--secondary);
+      border-radius: 11px;
+      padding: 0.95rem 1.25rem;
+      margin: 0.85rem 0;
+      overflow-x: auto;
+    }
+    .formula-title {
+      font-family: var(--font-head);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.85rem;
+      padding: 0.38rem 0;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+    .eq-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .eq-label { font-family: var(--font-head); font-size: 0.86rem; font-weight: 600; color: var(--text-muted); min-width: 190px; }
+    .eq-note { font-size: 0.86rem; color: var(--text-light); }
+
+    /* ==========================================================================
+       3. TOP PROGRESS BAR & MOBILE HEADER
+       ========================================================================== */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: rgba(15, 23, 42, 0.08);
+      z-index: 1000;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--indigo), var(--accent));
+      transition: width 0.1s linear;
+    }
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 4px;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .mobile-brand { font-family: var(--font-head); font-weight: 700; font-size: 0.95rem; color: var(--primary); }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--primary); color: #FFFFFF;
+      border: none; border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-family: var(--font-head); font-size: 0.85rem; cursor: pointer;
+    }
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.45); z-index: 940;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    /* ==========================================================================
+       4. LAYOUT: STICKY SIDEBAR + MAIN CONTENT
+       ========================================================================== */
+    .app-shell { display: flex; min-height: 100vh; max-width: 1480px; margin: 0 auto; }
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--primary);
+      color: #E2E8F0;
+      padding: 1.25rem 0.95rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      z-index: 950;
+    }
+    .sidebar-brand {
+      padding: 0.2rem 0.45rem 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 0.85rem;
+    }
+    .brand-pill {
+      display: inline-block;
+      background: rgba(13, 148, 136, 0.24);
+      color: #5EEAD4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      font-family: var(--font-mono);
+      font-size: 0.7rem; font-weight: 600;
+      padding: 0.14rem 0.55rem; border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+    .sidebar-brand h1 { color: #FFFFFF; font-size: 1.05rem; margin-bottom: 0.15rem; }
+    .sidebar-brand p { color: #94A3B8; font-size: 0.78rem; margin: 0; line-height: 1.4; }
+
+    /* Filter Mode Buttons */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.32rem;
+      margin-bottom: 0.9rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.28rem;
+      border-radius: 10px;
+    }
+    .filter-btn {
+      background: transparent;
+      color: #CBD5E1;
+      border: none;
+      border-radius: 7px;
+      padding: 0.38rem 0.25rem;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .filter-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+    .filter-btn.active { background: var(--secondary); color: #FFFFFF; }
+
+    .nav-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.5rem 0.25rem;
+    }
+    .nav-list { list-style: none; padding: 0; margin: 0; flex: 1; }
+    .nav-chapter { margin-bottom: 0.32rem; }
+    .nav-link {
+      display: flex; align-items: center; gap: 0.55rem;
+      text-decoration: none; color: #CBD5E1;
+      font-family: var(--font-head); font-size: 0.84rem; font-weight: 500;
+      padding: 0.44rem 0.6rem; border-radius: 9px;
+      transition: background 0.16s, color 0.16s;
+    }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .nav-link.active { background: var(--secondary); color: #FFFFFF; font-weight: 600; }
+    .nav-num {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.1rem 0.38rem; border-radius: 6px;
+    }
+    .nav-sublist { list-style: none; padding: 0.16rem 0 0.16rem 2rem; margin: 0; }
+    .nav-sublist li { margin-bottom: 0.1rem; }
+    .nav-sublist a {
+      display: block; text-decoration: none; color: #94A3B8;
+      font-size: 0.75rem; padding: 0.15rem 0.4rem; border-radius: 6px;
+    }
+    .nav-sublist a:hover { color: #5EEAD4; background: rgba(255, 255, 255, 0.05); }
+
+    .sidebar-footer {
+      margin-top: 0.85rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-print {
+      width: 100%; background: #FFFFFF; color: var(--primary);
+      border: none; border-radius: 9px; padding: 0.58rem 0.85rem;
+      font-family: var(--font-head); font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .btn-print:hover { background: #F1F5F9; }
+
+    .main-content { flex: 1; min-width: 0; padding: 1.65rem 2.1rem 4rem; }
+
+    /* ==========================================================================
+       5. HERO, SET DIVIDER & CHAPTER HEADERS
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0F766E 100%);
+      color: #FFFFFF; border-radius: 18px;
+      padding: 1.85rem 2.15rem; margin-bottom: 1.85rem;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #CCFBF1; font-family: var(--font-mono); font-size: 0.76rem;
+      padding: 0.22rem 0.72rem; border-radius: 999px; margin-bottom: 0.75rem;
+    }
+    .hero h1 { color: #FFFFFF; font-size: 1.8rem; margin-bottom: 0.45rem; }
+    .hero p { color: #CBD5E1; max-width: 820px; font-size: 0.98rem; margin-bottom: 1rem; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .hero-chip {
+      background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F8FAFC; font-size: 0.8rem; padding: 0.26rem 0.7rem;
+      border-radius: 8px; font-family: var(--font-head);
+    }
+
+    .set-divider {
+      background: linear-gradient(90deg, #0F172A, #1E293B);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 0.8rem 1.3rem;
+      margin: 0.5rem 0 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-head);
+    }
+    .set-divider .set-tag {
+      background: var(--secondary);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .chapter-section { margin-bottom: 2.85rem; scroll-margin-top: 1.4rem; }
+    .chapter-section.hidden, .set-divider.hidden { display: none; }
+
+    .chapter-header {
+      display: flex; align-items: center; gap: 0.95rem;
+      margin-bottom: 1.15rem; padding-bottom: 0.7rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .chapter-badge {
+      background: var(--primary); color: #FFFFFF;
+      font-family: var(--font-head); font-weight: 700; font-size: 0.88rem;
+      padding: 0.42rem 0.88rem; border-radius: 10px; flex-shrink: 0;
+    }
+    .chapter-header h2 { font-size: 1.45rem; margin-bottom: 0.08rem; }
+    .chapter-en { font-family: var(--font-mono); font-size: 0.8rem; color: var(--secondary); font-weight: 600; }
+
+    /* ==========================================================================
+       6. CARDS, GRIDS, TABLES, GUIDE & EXAM TRAP BOXES
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 1.2rem;
+    }
+    .card h3 { font-size: 1.14rem; color: var(--primary); margin-bottom: 0.75rem; }
+    .card h4 { font-size: 0.98rem; color: var(--secondary); margin: 0.95rem 0 0.42rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+
+    .mini-box {
+      background: #F8FAFC; border: 1px solid var(--border);
+      border-radius: 11px; padding: 0.9rem 1.05rem;
+    }
+    .mini-box.teal { background: var(--secondary-bg); border-color: var(--secondary-border); }
+    .mini-box.amber { background: var(--accent-bg); border-color: var(--accent-border); }
+    .mini-title { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 0.35rem; }
+
+    .table-wrap {
+      width: 100%; overflow-x: auto;
+      margin: 0.7rem 0 0.9rem;
+      border: 1px solid var(--border); border-radius: 11px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #FFFFFF; }
+    thead th {
+      background: var(--primary); color: #FFFFFF;
+      font-family: var(--font-head); font-weight: 600; font-size: 0.85rem;
+      text-align: left; padding: 0.68rem 0.82rem; border-bottom: 2px solid #020617;
+    }
+    tbody td { padding: 0.64rem 0.82rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .tag {
+      display: inline-block; font-family: var(--font-head);
+      font-size: 0.74rem; font-weight: 600; padding: 0.12rem 0.52rem;
+      border-radius: 999px; white-space: nowrap;
+    }
+    .tag-navy { background: #E2E8F0; color: #0F172A; }
+    .tag-teal { background: #CCFBF1; color: #0F766E; }
+    .tag-amber { background: #FEF3C7; color: #B45309; }
+    .tag-indigo { background: #E0E7FF; color: #3730A3; }
+    .tag-red { background: #FEE2E2; color: #B91C1C; }
+
+    .guide-box {
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 0.95rem 1.2rem;
+      margin: 0.9rem 0;
+    }
+    .guide-title {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem;
+      font-family: var(--font-head); font-weight: 700; font-size: 0.95rem;
+      color: #312E81; margin-bottom: 0.5rem;
+    }
+    .guide-badge {
+      background: var(--indigo); color: #FFFFFF;
+      font-family: var(--font-mono); font-size: 0.7rem;
+      padding: 0.14rem 0.48rem; border-radius: 6px;
+    }
+
+    .worked-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--indigo-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0.9rem 0;
+    }
+    .worked-head {
+      background: linear-gradient(90deg, #3730A3, #4F46E5);
+      color: #FFFFFF; padding: 0.6rem 1.05rem;
+      font-family: var(--font-head); font-weight: 600; font-size: 0.91rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .worked-body { padding: 0.95rem 1.2rem; background: #FAFAFF; }
+    .ans-pill {
+      display: inline-block; background: #EEF2FF; color: #3730A3;
+      border: 1px solid #C7D2FE; font-weight: 700;
+      padding: 0.06rem 0.48rem; border-radius: 6px;
+    }
+    .trap-note {
+      background: #FFFBEB; border: 1px solid #FDE68A;
+      border-left: 3.5px solid var(--accent); border-radius: 8px;
+      padding: 0.58rem 0.85rem; margin-top: 0.5rem; font-size: 0.91rem;
+    }
+
+    .exam-trap-box {
+      background: var(--accent-bg);
+      border: 1.5px solid #F59E0B;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 1.15rem;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
+    }
+    .exam-trap-header {
+      background: linear-gradient(90deg, #B45309, #D97706);
+      color: #FFFFFF; padding: 0.68rem 1.15rem;
+      font-family: var(--font-head); font-weight: 700; font-size: 0.96rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .exam-trap-header .pill {
+      background: rgba(255, 255, 255, 0.22); font-size: 0.76rem;
+      padding: 0.14rem 0.62rem; border-radius: 999px;
+    }
+    .exam-trap-body { padding: 1rem 1.25rem; }
+    .trap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    .trap-col-title {
+      font-family: var(--font-head); font-weight: 700; font-size: 0.88rem;
+      color: #92400E; margin-bottom: 0.42rem; padding-bottom: 0.22rem;
+      border-bottom: 1px dashed #F59E0B;
+    }
+    .trap-highlight {
+      background: #FEF3C7; color: #92400E; font-weight: 700;
+      padding: 0.03rem 0.34rem; border-radius: 4px;
+    }
+
+    .diagram-card {
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.9rem 1rem 0.8rem; margin: 0.95rem 0;
+    }
+    .diagram-caption {
+      font-family: var(--font-head); font-size: 0.83rem; font-weight: 600;
+      color: var(--text-muted); margin-top: 0.55rem; text-align: center;
+    }
+    .diagram-card svg { width: 100%; height: auto; display: block; }
+
+    .back-to-top {
+      position: fixed; right: 1.35rem; bottom: 1.35rem;
+      width: 44px; height: 44px; border-radius: 50%; border: none;
+      background: var(--primary); color: #FFFFFF; font-size: 1.2rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 800;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--secondary); transform: translateY(-2px); }
+
+    @media (max-width: 1024px) {
+      .mobile-topbar { display: flex; }
+      .sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0;
+        transform: translateX(-100%); transition: transform 0.25s ease;
+        box-shadow: 4px 0 24px rgba(15, 23, 42, 0.25);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { padding: 1.15rem 1rem 3.5rem; }
+      .hero { padding: 1.35rem 1.2rem; }
+      .hero h1 { font-size: 1.38rem; }
+      .grid-2, .grid-3, .trap-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .progress-track, .mobile-topbar, .sidebar, .drawer-backdrop, .back-to-top { display: none !important; }
+      body { background: #FFFFFF !important; font-size: 10.5pt; }
+      .app-shell { display: block; max-width: 100%; }
+      .main-content { padding: 0; }
+      .card, .diagram-card, .exam-trap-box, .guide-box, .worked-card { break-inside: avoid; box-shadow: none !important; }
+      .chapter-section { page-break-before: always; }
+      .chapter-section:first-of-type { page-break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Reading Progress Bar -->
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Mobile Topbar -->
+  <header class="mobile-topbar">
+    <div class="mobile-brand">ENG31 1001 · ครบทั้ง 10 บท</div>
+    <button class="menu-btn" id="openDrawerBtn" type="button">☰ เมนูบทเรียน</button>
+  </header>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- ======================================================================
+         STICKY SIDEBAR (10 CHAPTERS + FILTER MODE)
+         ====================================================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="สารบัญบทเรียน">
+      <div class="sidebar-brand">
+        <span class="brand-pill">SUT · ENG31 1001 · FULL EDITION</span>
+        <h1>Engineering Materials</h1>
+        <p>สรุปเตรียมสอบกลางภาค ครบทั้ง 10 บท<br />สาขาวิชาวิศวกรรมโลหการ มทส.</p>
+      </div>
+
+      <!-- Display Mode Filter -->
+      <div class="filter-bar" role="group" aria-label="ตัวกรองชุดเนื้อหา">
+        <button class="filter-btn active" data-filter="all" type="button">ทั้งหมด (1–10)</button>
+        <button class="filter-btn" data-filter="set1" type="button">ชุดที่ 1 (1–5)</button>
+        <button class="filter-btn" data-filter="set2" type="button">ชุดที่ 2 (6–10)</button>
+      </div>
+
+      <ul class="nav-list">
+        <li class="nav-group-label" data-group="set1">ชุดที่ 1: บทที่ 1–5</li>
+        <li class="nav-chapter" data-group="set1">
+          <a href="#ch1" class="nav-link active" data-section="ch1"><span class="nav-num">01</span> บทนำวัสดุวิศวกรรม</a>
+        </li>
+        <li class="nav-chapter" data-group="set1">
+          <a href="#ch2" class="nav-link" data-section="ch2"><span class="nav-num">02</span> โครงสร้างผลึกของโลหะ</a>
+        </li>
+        <li class="nav-chapter" data-group="set1">
+          <a href="#ch3" class="nav-link" data-section="ch3"><span class="nav-num">03</span> สมบัติเชิงกลและการทดสอบ</a>
+          <ul class="nav-sublist">
+            <li><a href="#ch3-tensile">Stress–Strain &amp; โจทย์ 3.1–3.2</a></li>
+            <li><a href="#ch3-fatigue">S–N Curve &amp; โจทย์ 3.3</a></li>
+            <li><a href="#ch3-creep">Creep &amp; โจทย์ 3.4</a></li>
+            <li><a href="#ch3-dbtt">DBTT &amp; โจทย์ 3.5</a></li>
+          </ul>
+        </li>
+        <li class="nav-chapter" data-group="set1">
+          <a href="#ch4" class="nav-link" data-section="ch4"><span class="nav-num">04</span> โครงสร้างจุลภาคของโลหะ</a>
+        </li>
+        <li class="nav-chapter" data-group="set1">
+          <a href="#ch5" class="nav-link" data-section="ch5"><span class="nav-num">05</span> แผนภูมิสมดุลของโลหะ</a>
+          <ul class="nav-sublist">
+            <li><a href="#ch5-cuni">Cu–Ni (โจทย์ 5.1)</a></li>
+            <li><a href="#ch5-pbsn">Pb–Sn (โจทย์ 5.2 + 2 จุดหลอก)</a></li>
+            <li><a href="#ch5-react">ปฏิกิริยา 3 เฟส &amp; Ti–Ni (5.3)</a></li>
+            <li><a href="#ch5-fefec">Fe–Fe₃C &amp; โจทย์ 5.4</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-group-label" data-group="set2" style="margin-top:0.45rem;">ชุดที่ 2: บทที่ 6–10</li>
+        <li class="nav-chapter" data-group="set2">
+          <a href="#ch6" class="nav-link" data-section="ch6"><span class="nav-num">06</span> กระบวนการผลิตทางโลหการ</a>
+        </li>
+        <li class="nav-chapter" data-group="set2">
+          <a href="#ch7" class="nav-link" data-section="ch7"><span class="nav-num">07</span> การอบชุบทางความร้อน</a>
+        </li>
+        <li class="nav-chapter" data-group="set2">
+          <a href="#ch8" class="nav-link" data-section="ch8"><span class="nav-num">08</span> ประเภทของโลหะกลุ่มเหล็ก</a>
+        </li>
+        <li class="nav-chapter" data-group="set2">
+          <a href="#ch9" class="nav-link" data-section="ch9"><span class="nav-num">09</span> โลหะนอกกลุ่มเหล็ก</a>
+        </li>
+        <li class="nav-chapter" data-group="set2">
+          <a href="#ch10" class="nav-link" data-section="ch10"><span class="nav-num">10</span> การกัดกร่อนและการป้องกัน</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn-print" id="printBtn" type="button">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT (CHAPTERS 1 TO 10)
+         ====================================================================== -->
+    <main class="main-content">
+      <section class="hero">
+        <div class="hero-eyebrow">⚡ ENGINEERING MATERIALS (ENG31 1001 · SUT) · COMPLETE 10 CHAPTERS</div>
+        <h1>สรุปเตรียมสอบกลางภาควิชาวัสดุวิศวกรรม — ครบทั้ง 10 บท</h1>
+        <p>
+          รวมเนื้อหาชุดที่ 1 (บทที่ 1–5) และชุดที่ 2 (บทที่ 6–10) ไว้ในเว็บเดียวแบบไม่ตัดทอน พร้อมคู่มืออ่านกราฟ ตัวอย่างโจทย์คำนวณละเอียด แผนภาพเวกเตอร์ SVG คมชัดครบทุกบท และกล่อง "สรุปสูตร + จุดหลอกในข้อสอบ Choice" ท้ายทุกบท
+        </p>
+        <div class="hero-chips">
+          <span class="hero-chip">บทที่ 1–5: พื้นฐาน ผลึก กลศาสตร์ จุลภาค เฟส</span>
+          <span class="hero-chip">บทที่ 6–10: การผลิต อบชุบ โลหะ และการกัดกร่อน</span>
+          <span class="hero-chip">Native Math HTML/CSS (ไร้บั๊กหน้าขาว)</span>
+        </div>
+      </section>
+
+      <!-- SET 1 DIVIDER -->
+      <div class="set-divider" data-set="set1">
+        <span>📘 ชุดที่ 1: พื้นฐานวัสดุ โครงสร้างผลึก สมบัติเชิงกล โครงสร้างจุลภาค และแผนภูมิสมดุล</span>
+        <span class="set-tag">CHAPTERS 1 – 5</span>
+      </div>
+
+      <!-- ==================== CHAPTER 1 ==================== -->
+      <section id="ch1" class="chapter-section" data-set="set1">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 1</div>
+          <div>
+            <h2>บทนำวัสดุวิศวกรรม</h2>
+            <span class="chapter-en">Introduction to Engineering Materials</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>1.1 ความสัมพันธ์ 4 มิติของวัสดุศาสตร์ &amp; ตารางเปรียบเทียบ 4 กลุ่มวัสดุหลัก</h3>
+          <p>
+            หัวใจของวิชาวัสดุวิศวกรรมคือความเชื่อมโยงระหว่าง <strong>กระบวนการผลิต (Processing) → โครงสร้าง (Structure) → สมบัติ (Properties) → สมรรถนะการใช้งาน (Performance)</strong> โดยโครงสร้างระดับอะตอมถึงจุลภาคเป็นตัวกำหนดสมบัติ และกระบวนการผลิตสามารถปรับแต่งโครงสร้างให้ได้สมบัติที่ต้องการ
+          </p>
+
+          <!-- SVG 1.1 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังความสัมพันธ์ Processing Structure Properties Performance">
+              <defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" /></marker></defs>
+              <rect x="0" y="0" width="860" height="105" rx="10" fill="#F8FAFC" />
+              <rect x="18" y="18" width="178" height="68" rx="10" fill="#0D9488" />
+              <text x="107" y="46" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="13" font-weight="700">1. Processing</text>
+              <text x="107" y="66" text-anchor="middle" fill="#F0FDFA" font-family="Sarabun" font-size="11.5">หล่อ / ขึ้นรูป / อบชุบ</text>
+              <line x1="196" y1="52" x2="226" y2="52" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr1)" />
+              <rect x="234" y="18" width="178" height="68" rx="10" fill="#0F172A" />
+              <text x="323" y="46" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="13" font-weight="700">2. Structure</text>
+              <text x="323" y="66" text-anchor="middle" fill="#99F6E4" font-family="Sarabun" font-size="11.5">พันธะ / ผลึก / จุลภาค</text>
+              <line x1="412" y1="52" x2="442" y2="52" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr1)" />
+              <rect x="450" y="18" width="178" height="68" rx="10" fill="#4F46E5" />
+              <text x="539" y="46" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="13" font-weight="700">3. Properties</text>
+              <text x="539" y="66" text-anchor="middle" fill="#E0E7FF" font-family="Sarabun" font-size="11.5">กล / ไฟฟ้า / ความร้อน / เคมี</text>
+              <line x1="628" y1="52" x2="658" y2="52" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr1)" />
+              <rect x="666" y="18" width="176" height="68" rx="10" fill="#D97706" />
+              <text x="754" y="46" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="13" font-weight="700">4. Performance</text>
+              <text x="754" y="66" text-anchor="middle" fill="#FFFBEB" font-family="Sarabun" font-size="11.5">อายุใช้งาน / ความคุ้มค่า</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 1.1: วงจรความสัมพันธ์ 4 มิติของวัสดุวิศวกรรม (Processing → Structure → Properties → Performance)</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>กลุ่มวัสดุ</th><th>พันธะเคมีหลัก</th><th>ความแข็ง &amp; ความเหนียว</th><th>จุดหลอมตัว &amp; ความหนาแน่น</th><th>การนำไฟฟ้า / ความร้อน</th><th>ตัวอย่างการใช้งาน</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Metals</strong></td><td><strong>Metallic Bond</strong> (Valence e<sup>−</sup> อิสระ)</td><td>แข็งปานกลาง–สูง, <strong>เหนียวดีมาก</strong></td><td>จุดหลอมตัวปานกลาง–สูง, ความหนาแน่นสูง</td><td><span class="tag tag-teal">ดีเยี่ยม (สูงสุด)</span></td><td>เหล็กโครงสร้าง, สายไฟทองแดง, ล้อแม็ก Al</td></tr>
+                <tr><td><strong>2. Ceramics</strong></td><td><strong>Ionic &amp; Covalent</strong></td><td><span class="tag tag-amber">แข็งที่สุด</span> เปราะมาก (เหนียวต่ำสุด)</td><td><span class="tag tag-amber">จุดหลอมตัวสูงสุด</span>, ความหนาแน่นปานกลาง</td><td>ฉนวน (ต่ำสุด)</td><td>อิฐทนไฟ, กระเบื้อง, ลูกถ้วยไฟฟ้า, หัวเทียน</td></tr>
+                <tr><td><strong>3. Polymers</strong></td><td><strong>Covalent</strong> + Secondary</td><td>แข็งต่ำสุด, <strong>เหนียว/ยืดหยุ่นสูงสุด</strong></td><td>จุดหลอมตัวต่ำสุด, <strong>ความหนาแน่นต่ำสุด</strong></td><td>ฉนวน (ต่ำ)</td><td>ท่อ PVC, ขวด PET, ยางรถยนต์, ฉนวนสายไฟ</td></tr>
+                <tr><td><strong>4. Composites</strong></td><td>ผสม ≥ 2 กลุ่ม (Matrix + Reinforcement)</td><td>แข็งแรงต่อน้ำหนักสูงมาก</td><td>น้ำหนักเบา ปรับแต่งสมบัติได้</td><td>ขึ้นกับเมทริกซ์และเส้นใย</td><td>ยางเสริมใยเหล็ก, คอนกรีตเสริมเหล็ก, ไฟเบอร์กลาส (GFRP), CFRP</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG 1.2 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภูมิแท่งเปรียบเทียบแนวโน้มสมบัติระหว่าง Metals Ceramics Polymers">
+              <rect x="0" y="0" width="860" height="220" rx="10" fill="#F8FAFC" />
+              <rect x="240" y="12" width="14" height="14" rx="3" fill="#0F172A" /><text x="260" y="23" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="600">Metals</text>
+              <rect x="355" y="12" width="14" height="14" rx="3" fill="#D97706" /><text x="375" y="23" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="600">Ceramics</text>
+              <rect x="485" y="12" width="14" height="14" rx="3" fill="#0D9488" /><text x="505" y="23" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="600">Polymers</text>
+              <line x1="50" y1="180" x2="820" y2="180" stroke="#94A3B8" stroke-width="1.5" />
+              <rect x="85" y="100" width="32" height="80" rx="4" fill="#0F172A" /><rect x="122" y="48" width="32" height="132" rx="4" fill="#D97706" /><rect x="159" y="140" width="32" height="40" rx="4" fill="#0D9488" />
+              <text x="138" y="201" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">ความแข็ง (Hardness)</text>
+              <rect x="275" y="90" width="32" height="90" rx="4" fill="#0F172A" /><rect x="312" y="155" width="32" height="25" rx="4" fill="#D97706" /><rect x="349" y="50" width="32" height="130" rx="4" fill="#0D9488" />
+              <text x="328" y="201" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">ความเหนียว (Ductility)</text>
+              <rect x="465" y="85" width="32" height="95" rx="4" fill="#0F172A" /><rect x="502" y="46" width="32" height="134" rx="4" fill="#D97706" /><rect x="539" y="140" width="32" height="40" rx="4" fill="#0D9488" />
+              <text x="518" y="201" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">จุดหลอมตัว (Tm)</text>
+              <rect x="655" y="44" width="32" height="136" rx="4" fill="#0F172A" /><rect x="692" y="157" width="32" height="23" rx="4" fill="#D97706" /><rect x="729" y="143" width="32" height="37" rx="4" fill="#0D9488" />
+              <text x="708" y="201" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">การนำไฟฟ้า/ความร้อน</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 1.2: เปรียบเทียบแนวโน้มสมบัติ 4 ด้านระหว่าง Metals, Ceramics และ Polymers</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="mini-box">
+              <div class="mini-title">ปัจจัย 6 ข้อในการเลือกใช้วัสดุทางวิศวกรรม</div>
+              <ol style="margin-bottom:0;">
+                <li><strong>Properties:</strong> สมบัติตรงตามการใช้งาน</li>
+                <li><strong>Deterioration:</strong> ความทนทานต่อการเสื่อมสภาพ/กัดกร่อน</li>
+                <li><strong>Cost:</strong> ความคุ้มค่าทางเศรษฐศาสตร์</li>
+                <li><strong>Availability:</strong> หาง่าย มีจำหน่ายจริง</li>
+                <li><strong>Ability to manufacture:</strong> ขึ้นรูปได้ง่าย (เช่น Cu ดึงลวดง่ายกว่าเหล็ก)</li>
+                <li><strong>Appearance:</strong> ความสวยงาม สีสัน ผิวสัมผัส</li>
+              </ol>
+            </div>
+            <div class="mini-box teal">
+              <div class="mini-title">ลำดับยุคทางโบราณคดีของวัสดุ</div>
+              <p style="font-family:var(--font-head); font-weight:700; color:var(--primary);">ยุคหิน (Stone) → ยุคบรอนซ์ (Bronze) → ยุคเหล็ก (Iron) → ยุควิทยาศาสตร์ / Silicon &amp; Advanced Materials</p>
+              <p style="margin-bottom:0; font-size:0.9rem; color:var(--text-muted);">วัสดุขั้นสูง: Semiconductors, Biomaterials, Smart Materials (Shape Memory Alloy), Nanomaterials (CNT)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 1</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">ลำดับ "น้อยไปมาก" จากสไลด์ (ออกสอบบ่อย!)</div>
+                <ul>
+                  <li><strong>ความแข็ง &amp; จุดหลอมตัว:</strong> Polymers &lt; Metals &lt; Ceramics</li>
+                  <li><strong>ความเหนียว:</strong> Ceramics &lt; Metals &lt; Polymers</li>
+                  <li><strong>การนำไฟฟ้า/ความร้อน:</strong> Ceramics &lt; Polymers &lt; Metals</li>
+                  <li><strong>Valence electron</strong> = สาเหตุที่โลหะนำไฟฟ้าและความร้อนได้ดี</li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">สลับยุคบรอนซ์กับยุคเหล็ก:</span> <strong>บรอนซ์มาก่อนเหล็ก</strong>เสมอ!</li>
+                  <li><span class="trap-highlight">เลือกวัสดุผิดงาน:</span> ห้ามใช้เซรามิกรับแรงกระแทก/ดึงสูง (เปราะ) และห้ามใช้พอลิเมอร์รับความร้อนสูง</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 2 ==================== -->
+      <section id="ch2" class="chapter-section" data-set="set1">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 2</div>
+          <div>
+            <h2>โครงสร้างผลึกของโลหะ</h2>
+            <span class="chapter-en">Crystal Structure of Metals: BCC, FCC, HCP, Miller Indices &amp; Slip Systems</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2.1 Crystalline vs Amorphous &amp; ตารางเปรียบเทียบหน่วยเซลล์ BCC, FCC, HCP</h3>
+          <p>
+            <strong>Crystalline (ผลึก):</strong> อะตอมเรียงตัวเป็นระเบียบซ้ำกันระยะไกล มีจุดหลอมตัวชัดเจน (โลหะส่วนใหญ่) |
+            <strong>Amorphous (อสัณฐาน):</strong> อะตอมเรียงตัวไร้ระเบียบ ไม่มีจุดหลอมตัวแน่นอน (เช่น แก้ว)
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>พารามิเตอร์</th><th>BCC (Body-Centered Cubic)</th><th>FCC (Face-Centered Cubic)</th><th>HCP (Hexagonal Close-Packed)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>อะตอม / หน่วยเซลล์</strong></td><td><span class="math-inline">8(<span class="frac"><span class="num">1</span><span class="den">8</span></span>) + 1 = <strong>2</strong></span></td><td><span class="math-inline">8(<span class="frac"><span class="num">1</span><span class="den">8</span></span>) + 6(<span class="frac"><span class="num">1</span><span class="den">2</span></span>) = <strong>4</strong></span></td><td><span class="math-inline">12(<span class="frac"><span class="num">1</span><span class="den">6</span></span>) + 2(<span class="frac"><span class="num">1</span><span class="den">2</span></span>) + 3 = <strong>6</strong></span></td></tr>
+                <tr><td><strong>เลขโคออร์ดิเนชัน (CN)</strong></td><td><span class="tag tag-navy">8</span></td><td><span class="tag tag-teal">12</span></td><td><span class="tag tag-teal">12</span></td></tr>
+                <tr><td><strong>APF</strong></td><td><strong>0.68</strong> (68%)</td><td><strong>0.74</strong> (74%)</td><td><strong>0.74</strong> (74%, <span class="math-inline"><span class="math-var">c</span>/<span class="math-var">a</span> ≈ 1.633</span>)</td></tr>
+                <tr><td><strong>ความสัมพันธ์ <span class="math-var">a</span> กับ <span class="math-var">R</span></strong></td><td><span class="math-inline"><span class="math-var">a</span> = <span class="frac"><span class="num">4<span class="math-var">R</span></span><span class="den"><span class="sqrt"><span class="sqrt-sign">√</span><span class="radicand">3</span></span></span></span></span></td><td><span class="math-inline"><span class="math-var">a</span> = 2<span class="sqrt"><span class="sqrt-sign">√</span><span class="radicand">2</span></span>·<span class="math-var">R</span></span></td><td><span class="math-inline"><span class="math-var">a</span> = 2<span class="math-var">R</span></span></td></tr>
+                <tr><td><strong>ตัวอย่างโลหะ</strong></td><td><strong>Fe-α</strong>, Cr, W, Mo, V, Na</td><td><strong>Al, Cu, Ni, Au, Ag, Fe-γ</strong>, Pb</td><td><strong>Mg, Ti, Zn</strong>, Cd, Co, Zr</td></tr>
+                <tr><td><strong>ความเหนียว / ขึ้นรูปเย็น</strong></td><td>ปานกลาง</td><td><span class="tag tag-teal">เหนียวที่สุด ขึ้นรูปเย็นดีที่สุด</span></td><td><span class="tag tag-amber">เปราะ ขึ้นรูปเย็นยากที่สุด</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-title">สูตรความหนาแน่นทางทฤษฎีของผลึก (Theoretical Density)</div>
+            <div class="eq-row">
+              <span class="eq-label">ความหนาแน่น (<span class="math-var">ρ</span>):</span>
+              <span class="math-inline"><span class="math-var">ρ</span> = <span class="frac"><span class="num"><span class="math-var">n</span> · <span class="math-var">A</span></span><span class="den"><span class="math-var">V</span><sub>C</sub> · <span class="math-var">N</span><sub>A</sub></span></span></span>
+              <span class="eq-note">(<span class="math-var">n</span> = อะตอม/หน่วยเซลล์, <span class="math-var">A</span> = น้ำหนักอะตอม g/mol, <span class="math-var">V</span><sub>C</sub> = ปริมาตรหน่วยเซลล์ cm<sup>3</sup>, <span class="math-var">N</span><sub>A</sub> = 6.022 × 10<sup>23</sup>)</span>
+            </div>
+          </div>
+
+          <!-- SVG 2.1 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="หน่วยเซลล์ 3 มิติแบบ BCC FCC และ HCP">
+              <rect x="0" y="0" width="860" height="225" rx="10" fill="#F8FAFC" />
+              <g transform="translate(55, 20)">
+                <text x="85" y="14" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="13" font-weight="700">BCC (2 อะตอม, APF 0.68)</text>
+                <polyline points="55,40 155,40 155,140" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" />
+                <line x1="55" y1="40" x2="55" y2="140" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" />
+                <line x1="55" y1="140" x2="155" y2="140" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" />
+                <line x1="55" y1="140" x2="20" y2="170" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" />
+                <rect x="20" y="70" width="100" height="100" fill="none" stroke="#0F172A" stroke-width="1.8" />
+                <line x1="20" y1="70" x2="55" y2="40" stroke="#0F172A" stroke-width="1.8" />
+                <line x1="120" y1="70" x2="155" y2="40" stroke="#0F172A" stroke-width="1.8" />
+                <line x1="120" y1="170" x2="155" y2="140" stroke="#0F172A" stroke-width="1.8" />
+                <g fill="#0F172A"><circle cx="55" cy="40" r="6" opacity="0.55" /><circle cx="155" cy="40" r="6" /><circle cx="155" cy="140" r="6" /><circle cx="55" cy="140" r="6" opacity="0.55" /><circle cx="20" cy="70" r="7" /><circle cx="120" cy="70" r="7" /><circle cx="20" cy="170" r="7" /><circle cx="120" cy="170" r="7" /></g>
+                <circle cx="87.5" cy="105" r="10.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.8" />
+                <text x="85" y="194" text-anchor="middle" fill="#475569" font-family="Sarabun" font-size="11">อะตอมกลางตัว 1 อะตอม</text>
+              </g>
+              <g transform="translate(340, 20)">
+                <text x="85" y="14" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="13" font-weight="700">FCC (4 อะตอม, APF 0.74)</text>
+                <polyline points="55,40 155,40 155,140" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" />
+                <line x1="55" y1="40" x2="55" y2="140" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" />
+                <line x1="55" y1="140" x2="155" y2="140" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" />
+                <line x1="55" y1="140" x2="20" y2="170" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" />
+                <rect x="20" y="70" width="100" height="100" fill="none" stroke="#0F172A" stroke-width="1.8" />
+                <line x1="20" y1="70" x2="55" y2="40" stroke="#0F172A" stroke-width="1.8" />
+                <line x1="120" y1="70" x2="155" y2="40" stroke="#0F172A" stroke-width="1.8" />
+                <line x1="120" y1="170" x2="155" y2="140" stroke="#0F172A" stroke-width="1.8" />
+                <g fill="#0F172A"><circle cx="55" cy="40" r="6" opacity="0.55" /><circle cx="155" cy="40" r="6" /><circle cx="155" cy="140" r="6" /><circle cx="55" cy="140" r="6" opacity="0.55" /><circle cx="20" cy="70" r="7" /><circle cx="120" cy="70" r="7" /><circle cx="20" cy="170" r="7" /><circle cx="120" cy="170" r="7" /></g>
+                <g fill="#0D9488" stroke="#FFFFFF" stroke-width="1.4"><circle cx="87.5" cy="55" r="8" /><circle cx="87.5" cy="155" r="8" /><circle cx="37.5" cy="105" r="8" /><circle cx="137.5" cy="105" r="8" /><circle cx="105" cy="90" r="7.5" opacity="0.65" /><circle cx="70" cy="120" r="8.5" /></g>
+                <text x="85" y="194" text-anchor="middle" fill="#0F766E" font-family="Sarabun" font-size="11">อะตอมกลางหน้าทั้ง 6 ด้าน</text>
+              </g>
+              <g transform="translate(615, 20)">
+                <text x="95" y="14" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="13" font-weight="700">HCP (6 อะตอม, APF 0.74)</text>
+                <polygon points="60,38 130,38 160,58 130,78 60,78 30,58" fill="none" stroke="#0F172A" stroke-width="1.7" />
+                <polygon points="60,136 130,136 160,156 130,176 60,176 30,156" fill="none" stroke="#0F172A" stroke-width="1.7" />
+                <line x1="30" y1="58" x2="30" y2="156" stroke="#0F172A" stroke-width="1.6" />
+                <line x1="60" y1="78" x2="60" y2="176" stroke="#0F172A" stroke-width="1.6" />
+                <line x1="130" y1="78" x2="130" y2="176" stroke="#0F172A" stroke-width="1.6" />
+                <line x1="160" y1="58" x2="160" y2="156" stroke="#0F172A" stroke-width="1.6" />
+                <g fill="#0F172A"><circle cx="60" cy="38" r="5.5" /><circle cx="130" cy="38" r="5.5" /><circle cx="160" cy="58" r="6" /><circle cx="130" cy="78" r="6" /><circle cx="60" cy="78" r="6" /><circle cx="30" cy="58" r="6" /><circle cx="95" cy="58" r="6.5" fill="#0D9488" /><circle cx="160" cy="156" r="6" /><circle cx="130" cy="176" r="6" /><circle cx="60" cy="176" r="6" /><circle cx="30" cy="156" r="6" /><circle cx="95" cy="156" r="6.5" fill="#0D9488" /></g>
+                <g fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4"><circle cx="72" cy="108" r="8" /><circle cx="118" cy="108" r="8" /><circle cx="95" cy="94" r="7.5" /></g>
+                <text x="95" y="194" text-anchor="middle" fill="#3730A3" font-family="Sarabun" font-size="11">ชั้นกลาง 3 อะตอม + ฐาน 2 ชั้น</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 2.1: โครงสร้างหน่วยเซลล์ 3 มิติ เปรียบเทียบ BCC, FCC และ HCP</div>
+          </div>
+
+          <h3>2.2 Miller Indices และระบบการเลื่อนไถล (Slip System)</h3>
+          <div class="grid-2">
+            <div class="mini-box">
+              <div class="mini-title">ทิศทาง [uvw] และระนาบ (hkl)</div>
+              <ul style="margin-bottom:0; font-size:0.92rem;">
+                <li><strong>ทิศทาง <code>[uvw]</code>:</strong> พิกัด (ปลาย − ต้น) → ทำเป็นจำนวนเต็มน้อยที่สุด → ใส่ <code>[uvw]</code> (ค่าลบใส่ขีดบน เช่น <span class="math-inline">[1<span class="overline">1</span>0]</span>)</li>
+                <li><strong>ระนาบ <code>(hkl)</code>:</strong> หาจุดตัดแกน (ขนาน = ∞) → กลับเศษส่วน (1/∞ = 0) → ทำเป็นจำนวนเต็มน้อยที่สุด → ใส่ <code>(hkl)</code></li>
+              </ul>
+            </div>
+            <div class="mini-box teal">
+              <div class="mini-title">Slip System กับความเหนียว</div>
+              <ul style="margin-bottom:0; font-size:0.92rem;">
+                <li><strong>FCC (เหนียวสุด):</strong> ระนาบอัดแน่น <code>{111}</code> ทิศทาง <code>&lt;110&gt;</code> รวม <strong>12 ระบบ</strong> กระจายทุกทิศใน 3 มิติ ขึ้นรูปเย็นดีที่สุด</li>
+                <li><strong>BCC:</strong> ไม่มีระนาบอัดแน่นแท้จริง ใช้แรงเฉือนสูงกว่า FCC</li>
+                <li><strong>HCP (เปราะสุด):</strong> มีเพียง <strong>3 ระบบ</strong> บนระนาบฐาน <code>{0001}</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 2</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">สูตร &amp; ตัวเลขที่ต้องจำแม่น</div>
+                <ul>
+                  <li>BCC: 2 อะตอม, CN 8, APF 0.68 | FCC: 4 อะตอม, CN 12, APF 0.74 | HCP: 6 อะตอม, CN 12, APF 0.74</li>
+                  <li><span class="math-inline"><span class="math-var">ρ</span> = (<span class="math-var">n</span>·<span class="math-var">A</span>)/(<span class="math-var">V</span><sub>C</sub>·<span class="math-var">N</span><sub>A</sub>)</span></li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">จำกลุ่มโลหะสลับกัน:</span> Cu, Al, Ni, Au, Ag = <strong>FCC</strong> | Mg, Ti, Zn = <strong>HCP</strong> | Fe-α, Cr, W = <strong>BCC</strong></li>
+                  <li><span class="trap-highlight">APF เท่ากันแต่เหนียวต่างกัน:</span> FCC และ HCP มี APF = 0.74 เท่ากัน แต่ <strong>FCC เหนียวกว่ามาก</strong>เพราะมี 12 Slip Systems</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 3 ==================== -->
+      <section id="ch3" class="chapter-section" data-set="set1">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 3</div>
+          <div>
+            <h2>สมบัติเชิงกลและการทดสอบ</h2>
+            <span class="chapter-en">Mechanical Properties &amp; Testing + Graph Reading Guides &amp; Worked Examples</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3.1 การทดสอบความแข็ง (Hardness Testing)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>วิธีทดสอบ</th><th>หัวกด &amp; แรงกด</th><th>สูตร / วิธีอ่านค่า</th><th>การใช้งานที่เหมาะสม</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Brinell (HB)</strong></td><td>ลูกบอลเหล็ก/WC ∅ 10 mm</td><td><span class="math-inline">HB = <span class="frac"><span class="num">2<span class="math-var">P</span></span><span class="den">π<span class="math-var">D</span>(<span class="math-var">D</span> − <span class="sqrt"><span class="sqrt-sign">√</span><span class="radicand"><span class="math-var">D</span><sup>2</sup> − <span class="math-var">d</span><sup>2</sup></span></span>)</span></span></span></td><td><strong>งานหล่อ ผิวหยาบ โลหะหลายเฟส</strong> (รอยกดใหญ่)</td></tr>
+                <tr><td><strong>Rockwell</strong></td><td>HRB: บอล 1/16" | HRA/HRC: กรวยเพชร 120°</td><td>วัด<strong>ความลึก</strong>รอยกด อ่านค่าได้ทันที</td><td>โรงงานอุตสาหกรรมทั่วไป รวดเร็ว</td></tr>
+                <tr><td><strong>Vickers (HV)</strong></td><td>เพชรพีระมิดฐานสี่เหลี่ยม 136°</td><td><span class="math-inline">HV = <span class="frac"><span class="num">1.854<span class="math-var">P</span></span><span class="den"><span class="math-var">d</span><sup>2</sup></span></span></span></td><td>ใช้ได้กับทุกความแข็งไม่ต้องเปลี่ยนหัวกด</td></tr>
+                <tr><td><strong>Knoop (HK)</strong></td><td>เพชรพีระมิดข้าวหลามตัด โหลดต่ำมาก</td><td><span class="math-inline">HK = <span class="frac"><span class="num">14.2<span class="math-var">P</span></span><span class="den"><span class="math-var">l</span><sup>2</sup></span></span></span></td><td><strong>ชิ้นงานบางมาก, ผิวชุบแข็ง, พื้นที่แคบ, เฟสเดี่ยว</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="ch3-tensile">
+          <h3>3.2 การทดสอบแรงดึง (Tensile Test) — กราฟ Stress–Strain &amp; โจทย์ 3.1–3.2</h3>
+          <div class="formula-box">
+            <div class="formula-title">ชุดสูตรคำนวณการทดสอบแรงดึง</div>
+            <div class="eq-row"><span class="eq-label">ความเค้น (Stress):</span><span class="math-inline">σ = <span class="frac"><span class="num"><span class="math-var">P</span></span><span class="den"><span class="math-var">A</span><sub>0</sub></span></span></span><span class="eq-note">(<strong>1 MPa = 1 N/mm<sup>2</sup></strong> | ทรงกระบอก <span class="math-inline"><span class="math-var">A</span><sub>0</sub> = π<span class="math-var">r</span><sup>2</sup></span>)</span></div>
+            <div class="eq-row"><span class="eq-label">ความเครียด (Strain):</span><span class="math-inline">ε = <span class="frac"><span class="num"><span class="math-var">L</span> − <span class="math-var">L</span><sub>0</sub></span><span class="den"><span class="math-var">L</span><sub>0</sub></span></span></span><span class="eq-note">| %EL = ε<sub>f</sub> × 100% | %RA = [(A<sub>0</sub> − A<sub>f</sub>)/A<sub>0</sub>] × 100%</span></div>
+            <div class="eq-row"><span class="eq-label">Modulus of Elasticity:</span><span class="math-inline"><span class="math-var">E</span> = <span class="frac"><span class="num">Δσ</span><span class="den">Δε</span></span></span><span class="eq-note">(<strong>1 GPa = 1,000 MPa</strong> | Resilience = พื้นที่ช่วง Elastic, Toughness = พื้นที่ทั้งหมด)</span></div>
+            <div class="eq-row"><span class="eq-label">แรงสูงสุดไม่เสียรูป / ไม่ขาด:</span><span class="math-inline"><span class="math-var">P</span><sub>y</sub> = σ<sub>y(0.2%)</sub>·<span class="math-var">A</span><sub>0</sub></span> &nbsp;|&nbsp; <span class="math-inline"><span class="math-var">P</span><sub>max</sub> = UTS·<span class="math-var">A</span><sub>0</sub></span></div>
+          </div>
+
+          <!-- SVG 3.1 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟ Stress-Strain พร้อมกรอบขยาย Inset ช่วง Elastic">
+              <rect x="0" y="0" width="860" height="280" rx="10" fill="#F8FAFC" />
+              <line x1="70" y1="238" x2="540" y2="238" stroke="#0F172A" stroke-width="2" />
+              <line x1="70" y1="238" x2="70" y2="26" stroke="#0F172A" stroke-width="2" />
+              <text x="62" y="34" text-anchor="end" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">Stress (MPa)</text>
+              <text x="535" y="264" text-anchor="end" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">Strain (ε)</text>
+              <text x="60" y="65" text-anchor="end" fill="#0F172A" font-family="JetBrains Mono" font-size="10">1950</text>
+              <text x="60" y="90" text-anchor="end" fill="#4F46E5" font-family="JetBrains Mono" font-size="10" font-weight="700">1700</text>
+              <text x="60" y="152" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="10">1000</text>
+              <path d="M 70 238 L 114 88 Q 130 74 165 68 Q 250 60 295 62 Q 370 70 455 110" fill="none" stroke="#0F172A" stroke-width="3" />
+              <line x1="70" y1="62" x2="295" y2="62" stroke="#D97706" stroke-width="1.3" stroke-dasharray="4,3" />
+              <circle cx="295" cy="62" r="5.5" fill="#D97706" />
+              <text x="295" y="48" text-anchor="middle" fill="#B45309" font-family="Prompt" font-size="11" font-weight="700">UTS = 1950 MPa</text>
+              <line x1="70" y1="88" x2="114" y2="88" stroke="#4F46E5" stroke-width="1.3" stroke-dasharray="4,3" />
+              <circle cx="114" cy="88" r="5" fill="#4F46E5" />
+              <text x="195" y="94" fill="#3730A3" font-family="Prompt" font-size="10.5" font-weight="700">0.2% Yield (1700 MPa)</text>
+              <circle cx="455" cy="110" r="5.5" fill="#DC2626" />
+              <text x="385" y="86" fill="#0F766E" font-family="Prompt" font-size="10.5" font-weight="700">Necking</text>
+              <text x="455" y="130" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="11" font-weight="700">Fracture</text>
+
+              <!-- Inset -->
+              <rect x="570" y="22" width="272" height="225" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6" />
+              <text x="706" y="42" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="11" font-weight="700">Inset: ช่วง Elastic (หา E &amp; 0.2% Yield)</text>
+              <line x1="612" y1="214" x2="824" y2="214" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="612" y1="214" x2="612" y2="58" stroke="#0F172A" stroke-width="1.5" />
+              <text x="606" y="136" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="9.5">1000</text>
+              <text x="606" y="82" text-anchor="end" fill="#4F46E5" font-family="JetBrains Mono" font-size="9.5" font-weight="700">1700</text>
+              <path d="M 612 214 L 680 132 Q 710 92 765 72" fill="none" stroke="#0F172A" stroke-width="2.5" />
+              <line x1="612" y1="132" x2="680" y2="132" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="3,2" />
+              <line x1="680" y1="132" x2="680" y2="214" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="3,2" />
+              <circle cx="680" cy="132" r="4.5" fill="#0D9488" />
+              <text x="680" y="230" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono" font-size="9.5">0.0045</text>
+              <line x1="642" y1="214" x2="742" y2="79" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5,3" />
+              <circle cx="742" cy="79" r="5" fill="#4F46E5" />
+              <line x1="612" y1="79" x2="742" y2="79" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="3,2" />
+              <text x="642" y="230" text-anchor="middle" fill="#4F46E5" font-family="JetBrains Mono" font-size="9.5" font-weight="700">0.002</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 3.1: กราฟ Stress–Strain ของเหล็กกล้า พร้อมกรอบขยาย Inset ช่วง Elastic</div>
+          </div>
+
+          <div class="worked-card">
+            <div class="worked-head"><span>📐 โจทย์ 3.1 &amp; 3.2 (แนวข้อสอบจริง Stress–Strain &amp; Al 6061)</span><span class="mono" style="font-size:0.78rem;">E, Yield, UTS, Load</span></div>
+            <div class="worked-body">
+              <ol style="margin-bottom:0;">
+                <li><strong>โจทย์ 3.1 (จากแผนภาพ 3.1):</strong> อ่านได้ <span class="ans-pill">UTS = 1950 MPa</span>, <span class="ans-pill">0.2% Yield = 1700 MPa</span>
+                  <div class="math-block">
+                    • <span class="math-var">E</span> = <span class="frac"><span class="num">1000 MPa</span><span class="den">0.0045</span></span> = 222,222 MPa = <strong>222.2 GPa</strong> (ระวังตัวหลอก 222.2 MPa!)<br />
+                    • <span class="math-var">A</span><sub>0</sub> = 5 cm<sup>2</sup> (= 500 mm<sup>2</sup>) → แรงสูงสุดไม่เสียรูปถาวร <span class="math-var">P</span><sub>y</sub> = 1700 × 500 = <strong>850 kN</strong><br />
+                    • ทรงกระบอก <span class="math-var">r</span> = 5 mm (<span class="math-var">A</span><sub>0</sub> = π·5<sup>2</sup> = 78.54 mm<sup>2</sup>) → แรงสูงสุดไม่แตกหัก <span class="math-var">P</span><sub>max</sub> = 1950 × 78.54 ≈ <strong>153.2 kN</strong>
+                  </div>
+                </li>
+                <li><strong>โจทย์ 3.2 (Al 6061: 1.2 × 6.0 mm, <span class="math-var">A</span><sub>0</sub> = 7.2 mm<sup>2</sup>, <span class="math-var">P</span><sub>max</sub> = 1200 N, <span class="math-var">L</span><sub>f</sub> = 28.8 mm, %EL = 15.2%, σ<sub>f</sub> = 104 MPa):</strong>
+                  <div class="math-block" style="margin-bottom:0;">
+                    UTS = <span class="frac"><span class="num">1200</span><span class="den">7.2</span></span> = <strong>166.7 MPa</strong> &nbsp;|&nbsp;
+                    <span class="math-var">L</span><sub>0</sub> = <span class="frac"><span class="num">28.8</span><span class="den">1 + 0.152</span></span> = <strong>25 mm</strong> &nbsp;|&nbsp;
+                    <span class="math-var">P</span><sub>f</sub> = 104 × 7.2 = <strong>749 N</strong>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="ch3-fatigue">
+          <h3>3.3 สมบัติความล้า (Fatigue) — กราฟ S–N Curve &amp; โจทย์ 3.3</h3>
+          <p>
+            กลุ่มเหล็กมี <strong>Endurance Limit</strong> ชัดเจน (≈ 0.5 UTS) ส่วนอะลูมิเนียม/ทองเหลืองไม่มี <strong>วิธีเพิ่มอายุความล้า:</strong> ขัดผิวเรียบ ลด Stress concentration และทำ <strong>Shot Peening</strong> สร้าง <strong>Compressive residual stress</strong> ที่ผิว
+          </p>
+          <!-- SVG 3.2 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟ S-N Curve เปรียบเทียบ 1045 Steel, 2014-T6 Al และ Red Brass">
+              <rect x="0" y="0" width="860" height="225" rx="10" fill="#F8FAFC" />
+              <line x1="75" y1="188" x2="810" y2="188" stroke="#0F172A" stroke-width="1.8" />
+              <line x1="75" y1="188" x2="75" y2="22" stroke="#0F172A" stroke-width="1.8" />
+              <text x="68" y="32" text-anchor="end" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">Stress (MPa)</text>
+              <text x="805" y="216" text-anchor="end" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">Cycles to failure, N (Log)</text>
+              <text x="68" y="60" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="10">400</text>
+              <text x="68" y="90" text-anchor="end" fill="#0F766E" font-family="JetBrains Mono" font-size="10" font-weight="700">315</text>
+              <g fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle">
+                <text x="115" y="203">10³</text><text x="225" y="203">10⁴</text><text x="335" y="203">10⁵</text><text x="445" y="203">10⁶</text><text x="555" y="203">10⁷</text><text x="665" y="203">10⁸</text><text x="775" y="203">10⁹</text>
+              </g>
+              <polyline points="115,32 335,56 445,86 785,86" fill="none" stroke="#0F172A" stroke-width="3" />
+              <text x="630" y="77" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">1045 Steel (Endurance Limit = 315 MPa)</text>
+              <path d="M 115 92 Q 335 120 785 148" fill="none" stroke="#4F46E5" stroke-width="2.5" />
+              <text x="655" y="136" fill="#3730A3" font-family="Prompt" font-size="10.5" font-weight="700">2014-T6 Al (ไม่มีจุดราบ)</text>
+              <path d="M 115 140 Q 335 158 785 174" fill="none" stroke="#D97706" stroke-width="2.3" />
+              <text x="690" y="184" fill="#B45309" font-family="Prompt" font-size="10.5" font-weight="700">Red Brass</text>
+              <line x1="75" y1="56" x2="335" y2="56" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3" />
+              <line x1="335" y1="56" x2="335" y2="188" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3" />
+              <circle cx="335" cy="56" r="5" fill="#0D9488" />
+            </svg>
+            <div class="diagram-caption">แผนภาพ 3.2: กราฟ S–N Curve (โจทย์ 3.3: Endurance Limit 1045 Steel = 315 MPa, อายุที่ 400 MPa = 10⁵ รอบ, ความทนทาน: Steel &gt; Al &gt; Brass)</div>
+          </div>
+        </div>
+
+        <div class="card" id="ch3-creep">
+          <h3>3.4 สมบัติความคืบ (Creep) &amp; 3.5 แรงกระแทก (Impact &amp; DBTT)</h3>
+          <p>
+            <strong>Creep:</strong> เกิดที่ <span class="math-inline"><span class="math-var">T</span> &gt; 0.5 <span class="math-var">T</span><sub>m</sub> (K)</span> ภายใต้แรงคงที่ ช่วง Secondary มีอัตราความคืบคงที่ (<span class="math-inline">dε/dt</span>) ป้องกันโดยเพิ่มขนาดเกรน, Directionally Solidified, Single Crystal และ Superalloys
+          </p>
+          <!-- SVG 3.3 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟ Creep 3 ช่วง และเปรียบเทียบโลหะ A ถึง E">
+              <rect x="0" y="0" width="860" height="205" rx="10" fill="#F8FAFC" />
+              <rect x="14" y="12" width="410" height="180" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="219" y="31" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">1) กราฟความคืบ 3 ช่วง (Primary / Secondary / Tertiary)</text>
+              <line x1="52" y1="170" x2="404" y2="170" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="52" y1="170" x2="52" y2="44" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="125" y1="48" x2="125" y2="170" stroke="#CBD5E1" stroke-dasharray="4,3" />
+              <line x1="305" y1="48" x2="305" y2="170" stroke="#CBD5E1" stroke-dasharray="4,3" />
+              <text x="88" y="62" text-anchor="middle" fill="#475569" font-family="Prompt" font-size="10">I. Primary</text>
+              <text x="215" y="62" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="10.5" font-weight="700">II. Secondary (dε/dt คงที่)</text>
+              <text x="355" y="62" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="10">III. Tertiary</text>
+              <path d="M 52 164 Q 75 130 125 120 L 305 94 Q 345 86 378 52" fill="none" stroke="#0D9488" stroke-width="2.8" />
+              <circle cx="378" cy="52" r="4.5" fill="#DC2626" />
+
+              <rect x="438" y="12" width="408" height="180" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="642" y="31" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">2) โจทย์ 3.4: เปรียบเทียบโลหะ A–E (A ชันสุดคืบเร็ว / E ต้านคืบดีสุด)</text>
+              <line x1="476" y1="170" x2="824" y2="170" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="476" y1="170" x2="476" y2="44" stroke="#0F172A" stroke-width="1.5" />
+              <path d="M 476 168 Q 510 112 558 52" fill="none" stroke="#DC2626" stroke-width="2.6" /><text x="564" y="56" fill="#DC2626" font-family="Prompt" font-size="10.5" font-weight="700">A (คืบเร็วสุด)</text>
+              <path d="M 476 168 Q 545 128 635 74" fill="none" stroke="#D97706" stroke-width="2" /><text x="642" y="78" fill="#B45309" font-family="Prompt" font-size="10">B</text>
+              <path d="M 476 168 Q 570 142 700 100" fill="none" stroke="#4F46E5" stroke-width="2" /><text x="708" y="104" fill="#3730A3" font-family="Prompt" font-size="10">C</text>
+              <path d="M 476 168 Q 610 152 765 128" fill="none" stroke="#64748B" stroke-width="2" /><text x="772" y="132" fill="#475569" font-family="Prompt" font-size="10">D</text>
+              <path d="M 476 168 Q 630 162 805 154" fill="none" stroke="#0D9488" stroke-width="2.8" /><text x="748" y="166" fill="#0F766E" font-family="Prompt" font-size="10.5" font-weight="700">E (ต้านคืบดีสุด)</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 3.3: กราฟความคืบ 3 ช่วง และโจทย์ 3.4 เปรียบเทียบอัตราความคืบของโลหะ A–E</div>
+          </div>
+
+          <div id="ch3-dbtt">
+            <p>
+              <strong>Impact &amp; DBTT (Charpy/Izod):</strong> โลหะ <strong>BCC</strong> (เหล็กกล้าคาร์บอนต่ำในเรือ <em>Titanic</em> &amp; <em>Liberty Ships</em>) เกิด DBTT ชัดเจน เปราะแตกง่ายที่อุณหภูมิต่ำ (&lt; 0°C) ส่วนโลหะ <strong>FCC</strong> เหนียวตลอดช่วงอุณหภูมิ (<strong>โจทย์ 3.5:</strong> โครงสร้างเรือเขตน้ำเย็นจัด &lt; 0°C ต้องเลือก <strong>FCC</strong>)
+            </p>
+            <!-- SVG 3.4 -->
+            <div class="diagram-card">
+              <svg viewBox="0 0 860 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟ DBTT เปรียบเทียบโลหะ FCC กับ BCC">
+                <rect x="0" y="0" width="860" height="195" rx="10" fill="#F8FAFC" />
+                <line x1="80" y1="158" x2="800" y2="158" stroke="#0F172A" stroke-width="1.8" />
+                <line x1="80" y1="158" x2="80" y2="22" stroke="#0F172A" stroke-width="1.8" />
+                <text x="72" y="32" text-anchor="end" fill="#0F172A" font-family="Prompt" font-size="10.5" font-weight="700">Impact Energy</text>
+                <text x="795" y="182" text-anchor="end" fill="#0F172A" font-family="Prompt" font-size="10.5" font-weight="700">Temperature (°C) →</text>
+                <path d="M 100 50 Q 440 46 780 50" fill="none" stroke="#0D9488" stroke-width="3" />
+                <text x="230" y="40" fill="#0F766E" font-family="Prompt" font-size="11" font-weight="700">FCC Metals (เหนียวตลอดช่วง ไม่มี DBTT)</text>
+                <path d="M 100 142 L 320 140 C 410 140, 430 70, 520 70 L 780 70" fill="none" stroke="#DC2626" stroke-width="3" />
+                <text x="665" y="62" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="11" font-weight="700">BCC (Ductile Zone)</text>
+                <text x="210" y="132" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="10.5" font-weight="700">Brittle Zone (เปราะแตกง่าย!)</text>
+                <line x1="420" y1="105" x2="420" y2="158" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="4,3" />
+                <circle cx="420" cy="105" r="5" fill="#4F46E5" />
+                <text x="420" y="176" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="11" font-weight="700">DBTT (ใช้งานจริงต้อง T &gt; DBTT)</text>
+              </svg>
+              <div class="diagram-caption">แผนภาพ 3.4: กราฟ DBTT เปรียบเทียบโลหะ FCC กับ BCC</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 3</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">การแปลงหน่วย &amp; สูตรสำคัญ</div>
+                <ul>
+                  <li><strong>1 MPa = 1 N/mm<sup>2</sup></strong> | <strong>1 GPa = 1,000 MPa</strong> | <strong>1 cm<sup>2</sup> = 100 mm<sup>2</sup></strong></li>
+                  <li>Creep เกิดเมื่อ <span class="math-inline"><span class="math-var">T</span> &gt; 0.5 <span class="math-var">T</span><sub>m</sub> (K)</span></li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">Shot Peening:</span> สร้าง <strong>Compressive</strong> residual stress (ไม่ใช่ Tensile!)</li>
+                  <li><span class="trap-highlight">Yield vs UTS:</span> ไม่เสียรูปถาวร → <strong>Yield</strong> | ไม่แตกหัก → <strong>UTS</strong></li>
+                  <li><span class="trap-highlight">ผิวชุบแข็งพื้นที่แคบ:</span> ใช้ <strong>Knoop (HK)</strong> | <strong>DBTT:</strong> BCC เกิดชัดเจน, FCC ไม่เกิด</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 4 ==================== -->
+      <section id="ch4" class="chapter-section" data-set="set1">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 4</div>
+          <div>
+            <h2>โครงสร้างจุลภาคของโลหะ</h2>
+            <span class="chapter-en">Microstructure of Metals: Grains, Metallography, OM vs SEM &amp; ASTM Grain Size</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4.1 โซนเกรนในงานหล่อ, ขอบเกรน, Metallography และ OM vs SEM</h3>
+          <ul>
+            <li><strong>โซนเกรนในงานหล่อ:</strong> <strong>Chilled Zone</strong> (ขอบนอกเย็นเร็ว เกรนเล็ก) → <strong>Columnar Zone</strong> (เกรนแท่งยาว) → <strong>Equiaxed Zone</strong> (เกรนสมมาตรใจกลาง)</li>
+            <li><strong>ขอบเกรน (Grain Boundary):</strong> พลังงานสูงกว่าในเกรน ไวต่อการกัดกร่อน ขัดขวาง Dislocation (Hall-Petch: <strong>เกรนเล็ก = แข็งแรงสูงที่อุณหภูมิห้อง</strong> แต่ที่อุณหภูมิสูงเกรนใหญ่ต้าน Creep ดีกว่า)</li>
+            <li><strong>Metallography:</strong> ตัด → หล่อเรซิน → ขัดหยาบ/ละเอียด → กัดกรด (Etching) | <strong>ขอบเกรนดูมืดในกล้อง OM</strong> เพราะผิวถูกกัดเป็นร่องเอียง แสงสะท้อนหนีออกนอกเลนส์</li>
+          </ul>
+
+          <!-- SVG 4.1 & 4.2 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โซนเกรนในเบ้าหล่อและหลักการสะท้อนแสงที่ขอบเกรนในกล้อง OM">
+              <rect x="0" y="0" width="860" height="198" rx="10" fill="#F8FAFC" />
+              <rect x="14" y="12" width="405" height="174" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="216" y="31" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">4.1 โซนเกรนในเบ้าหล่อ (Casting Zones)</text>
+              <rect x="76" y="44" width="280" height="128" rx="8" fill="#E2E8F0" stroke="#0F172A" stroke-width="2" />
+              <rect x="90" y="56" width="252" height="104" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.4" />
+              <rect x="122" y="76" width="188" height="64" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4" />
+              <ellipse cx="216" cy="108" rx="56" ry="20" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5" />
+              <text x="216" y="112" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="10.5" font-weight="700">Equiaxed</text>
+              <text x="216" y="70" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="9.5" font-weight="700">Chilled Zone (ขอบนอกสุด เกรนเล็ก)</text>
+              <text x="216" y="135" text-anchor="middle" fill="#B45309" font-family="Prompt" font-size="9.5" font-weight="700">Columnar Zone (เกรนแท่งยาว)</text>
+
+              <rect x="440" y="12" width="406" height="174" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="643" y="31" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">4.2 ทำไมขอบเกรนดูมืดในกล้อง OM?</text>
+              <path d="M 476 128 L 618 128 L 642 150 L 666 128 L 810 128 L 810 168 L 476 168 Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6" />
+              <line x1="540" y1="50" x2="540" y2="128" stroke="#0D9488" stroke-width="2.2" />
+              <line x1="548" y1="128" x2="548" y2="50" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="4,2" />
+              <text x="544" y="66" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="10" font-weight="700">ผิวเรียบ = สว่าง</text>
+              <line x1="635" y1="50" x2="635" y2="142" stroke="#DC2626" stroke-width="2.2" />
+              <line x1="635" y1="142" x2="735" y2="90" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4,2" />
+              <text x="742" y="76" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="10" font-weight="700">ร่องขอบเกรน = มืด!</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 4.1 &amp; 4.2: โซนเกรนในงานหล่อ และหลักการสะท้อนแสงที่ขอบเกรนในกล้อง OM</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>หัวข้อเปรียบเทียบ</th><th>OM (Optical Microscope)</th><th>SEM (Scanning Electron Microscope)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>แหล่งกำเนิด</strong></td><td>แสงสว่าง (Visible Light)</td><td>ลำอิเล็กตรอน (Electron Beam) ในสูญญากาศ</td></tr>
+                <tr><td><strong>กำลังขยาย &amp; ระยะชัดลึก</strong></td><td>~1,000–2,000× | ระยะชัดลึกต่ำ (ต้องขัดเรียบ)</td><td><strong>100,000×+</strong> | <strong>ระยะชัดลึกสูงมาก</strong> (ดูผิวแตกหักได้)</td></tr>
+                <tr><td><strong>ลักษณะภาพ</strong></td><td>2 มิติ (มีสีตามจริง)</td><td><strong>3 มิติ (ขาว–ดำ)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-title">สูตรขนาดเกรนมาตรฐาน ASTM (ที่กำลังขยาย 100×) &amp; ตัวอย่างคำนวณ</div>
+            <div class="eq-row">
+              <span class="eq-label">สมการหลัก &amp; แปลงกำลังขยาย:</span>
+              <span class="math-inline"><span class="math-var">N</span> = 2<sup><span class="math-var">n</span> − 1</sup></span> &nbsp;|&nbsp;
+              <span class="math-inline"><span class="math-var">N</span><sub>100</sub> = <span class="math-var">N</span><sub>M</sub> × (<span class="frac"><span class="num"><span class="math-var">M</span></span><span class="den">100</span></span>)<sup>2</sup></span>
+            </div>
+            <div class="eq-row">
+              <span class="eq-label">ตัวอย่าง 1 (<span class="math-var">n</span> = 6 ที่ 100×):</span>
+              <span class="math-inline"><span class="math-var">N</span> = 2<sup>6 − 1</sup> = 2<sup>5</sup> = <strong>32 เกรน/ตร.นิ้ว</strong></span>
+            </div>
+            <div class="eq-row">
+              <span class="eq-label">ตัวอย่าง 2 (ที่ 200× นับได้ 16):</span>
+              <span class="math-inline"><span class="math-var">N</span><sub>100</sub> = 16 × (200/100)<sup>2</sup> = 64 = 2<sup>6</sup> ⇒ <strong><span class="math-var">n</span> = 7</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 4</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">สูตร &amp; ลำดับที่ต้องจำ</div>
+                <ul>
+                  <li><span class="math-inline"><span class="math-var">N</span> = 2<sup><span class="math-var">n</span> − 1</sup></span> &nbsp;|&nbsp; <span class="math-inline"><span class="math-var">N</span><sub>100</sub> = <span class="math-var">N</span><sub>M</sub>(<span class="math-var">M</span>/100)<sup>2</sup></span></li>
+                  <li>โซนหล่อ: <strong>Chilled → Columnar → Equiaxed</strong></li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">ค่า n มาก = เกรนเล็ก:</span> ไม่ใช่เกรนใหญ่!</li>
+                  <li><span class="trap-highlight">วิธีลดขนาดเกรน:</span> หล่อเย็นเร็ว (แม่พิมพ์โลหะ) ไม่ใช่ Annealing!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 5 ==================== -->
+      <section id="ch5" class="chapter-section" data-set="set1">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 5</div>
+          <div>
+            <h2>แผนภูมิสมดุลของโลหะ</h2>
+            <span class="chapter-en">Phase Diagrams: Gibbs Rule, Lever Arm Rule, Cu–Ni, Pb–Sn, Ti–Ni &amp; Fe–Fe₃C</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>5.1 กฎเฟสของกิ๊บบส์ (Gibbs Phase Rule) &amp; สูตรลัด 4 ขั้นตอนอ่านแผนภูมิสมดุล</h3>
+          <div class="formula-box">
+            <div class="formula-title">Gibbs Phase Rule &amp; กฎคานงัด (Lever Arm Rule)</div>
+            <div class="eq-row"><span class="eq-label">Gibbs Phase Rule:</span><span class="math-inline"><span class="math-var">P</span> + <span class="math-var">F</span> = <span class="math-var">C</span> + 2</span> &nbsp;|&nbsp; <span class="math-inline"><span class="math-var">P</span> + <span class="math-var">F</span> = <span class="math-var">C</span> + 1</span> <span class="eq-note">(ความดันคงที่ 1 atm)</span></div>
+            <div class="eq-row"><span class="eq-label">Lever Arm Rule:</span><span class="math-inline">%ซ้าย = <span class="frac"><span class="num"><span class="math-var">w</span><sub>right</sub> − <span class="math-var">w</span><sub>0</sub></span><span class="den"><span class="math-var">w</span><sub>right</sub> − <span class="math-var">w</span><sub>left</sub></span></span> × 100%</span> &nbsp;|&nbsp; <span class="math-inline">%ขวา = <span class="frac"><span class="num"><span class="math-var">w</span><sub>0</sub> − <span class="math-var">w</span><sub>left</sub></span><span class="den"><span class="math-var">w</span><sub>right</sub> − <span class="math-var">w</span><sub>left</sub></span></span> × 100%</span></div>
+          </div>
+          <div class="guide-box">
+            <div class="guide-title"><span class="guide-badge">MASTER 4-STEP</span> สูตรลัด 4 ขั้นตอนอ่านแผนภูมิสมดุล</div>
+            <ol style="margin-bottom:0;">
+              <li><strong>เช็กแกนนอนก่อนเสมอ:</strong> ถ้าโจทย์สลับชื่อธาตุ (เช่น 10%Pb–Sn บนแกน %Sn) ต้องแปลงเป็น <strong>90%Sn</strong></li>
+              <li><strong>ดูโซนเฟส:</strong> โซน 1 เฟส ตอบ 100% ทันที | โซน 2 เฟส ไปขั้นที่ 3</li>
+              <li><strong>ลากเส้นผูก (Tie-line):</strong> ลากแนวนอนที่อุณหภูมิ <span class="math-var">T</span> ชนขอบซ้าย (<span class="math-var">w</span><sub>left</sub>) และขอบขวา (<span class="math-var">w</span><sub>right</sub>)</li>
+              <li><strong>สลับฝั่งคำนวณ:</strong> หาฝั่งไหน ใช้ความยาวคานฝั่งตรงข้ามหารความยาวคานทั้งหมด × 100</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card" id="ch5-cuni">
+          <h3>5.2 ระบบ Cu–Ni (โจทย์ 5.1) &amp; 5.3 ระบบ Pb–Sn (โจทย์ 5.2 + แฉ 2 จุดหลอก!)</h3>
+          <!-- SVG 5.1 & 5.2 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภูมิสมดุล Cu-Ni และ Pb-Sn">
+              <rect x="0" y="0" width="860" height="220" rx="10" fill="#F8FAFC" />
+              <!-- Left: Cu-Ni -->
+              <rect x="12" y="12" width="410" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="217" y="30" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">5.1 Cu–Ni (โจทย์ 5.1: 53% Ni ที่ 1300°C)</text>
+              <line x1="56" y1="176" x2="395" y2="176" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="56" y1="176" x2="56" y2="44" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="395" y1="176" x2="395" y2="44" stroke="#0F172A" stroke-width="1.5" />
+              <path d="M 56 150 Q 200 84 395 52" fill="none" stroke="#0D9488" stroke-width="2.2" />
+              <path d="M 56 150 Q 250 124 395 52" fill="none" stroke="#4F46E5" stroke-width="2.2" />
+              <line x1="56" y1="98" x2="253" y2="98" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,2" />
+              <circle cx="236" cy="98" r="4.5" fill="#DC2626" />
+              <text x="208" y="192" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono" font-size="9.5">45%</text>
+              <text x="236" y="192" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-size="9.5" font-weight="700">53%</text>
+              <text x="266" y="192" text-anchor="middle" fill="#3730A3" font-family="JetBrains Mono" font-size="9.5">58%</text>
+              <text x="145" y="72" fill="#0F766E" font-family="Prompt" font-size="11" font-weight="700">L</text>
+              <text x="315" y="152" fill="#3730A3" font-family="Prompt" font-size="11" font-weight="700">α</text>
+
+              <!-- Right: Pb-Sn -->
+              <rect x="438" y="12" width="410" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="643" y="30" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">5.2 Pb–Sn (Eutectic 183°C, 61.9% Sn)</text>
+              <line x1="482" y1="176" x2="822" y2="176" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="482" y1="176" x2="482" y2="44" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="822" y1="176" x2="822" y2="44" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="544" y1="112" x2="814" y2="112" stroke="#D97706" stroke-width="2.2" />
+              <polyline points="482,54 692,112 822,88" fill="none" stroke="#0D9488" stroke-width="2.2" />
+              <polyline points="482,54 544,112 496,176" fill="none" stroke="#4F46E5" stroke-width="2" />
+              <polyline points="822,88 814,112 818,176" fill="none" stroke="#4F46E5" stroke-width="2" />
+              <text x="477" y="116" text-anchor="end" fill="#B45309" font-family="JetBrains Mono" font-size="9.5" font-weight="700">183°C</text>
+              <text x="544" y="192" text-anchor="middle" fill="#3730A3" font-family="JetBrains Mono" font-size="9.5">18.3%</text>
+              <text x="692" y="192" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono" font-size="9.5" font-weight="700">61.9%</text>
+              <text x="808" y="192" text-anchor="middle" fill="#3730A3" font-family="JetBrains Mono" font-size="9">97.8%</text>
+              <text x="645" y="72" fill="#0F766E" font-family="Prompt" font-size="11" font-weight="700">Liquid (L)</text>
+              <text x="645" y="150" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">α + β</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 5.1 &amp; 5.2: แผนภูมิสมดุล Cu–Ni และ Pb–Sn</div>
+          </div>
+
+          <div class="worked-card" id="ch5-pbsn">
+            <div class="worked-head"><span>📐 โจทย์ 5.1 (Cu–Ni) &amp; โจทย์ 5.2 (Pb–Sn แฉ 2 จุดหลอกข้อสอบจริง!)</span><span class="mono" style="font-size:0.78rem;">Lever Arm Rule</span></div>
+            <div class="worked-body">
+              <p><strong>5.1) Cu–Ni (53% Ni ที่ 1300°C, w<sub>L</sub>=45%, w<sub>S</sub>=58%):</strong> <span class="math-inline">%Solid(α) = <span class="frac"><span class="num">53 − 45</span><span class="den">58 − 45</span></span>×100 = <strong>61.5%</strong></span> | <span class="math-inline">%Liquid = <strong>38.5%</strong></span></p>
+              <div class="trap-note" style="margin-bottom:0.55rem;">
+                🚨 <strong>5.2a) Pb–Sn 60%Sn–Pb ที่ 184°C (จุดหลอก #1):</strong> เหนือ 183°C เพียง 1°C → โซน <strong>α + L</strong>!
+                <span class="math-inline">%α = <span class="frac"><span class="num">61.9 − 60</span><span class="den">61.9 − 18.3</span></span>×100 = <strong>4.4%</strong></span>, <span class="math-inline">%L = <strong>95.6%</strong></span>
+              </div>
+              <div class="trap-note" style="margin-bottom:0.55rem;">
+                🚨 <strong>5.2b) Pb–Sn 10%Pb–Sn ที่ 182°C (จุดหลอก #2 สลับชื่อธาตุ!):</strong> 10%Pb = <strong>90%Sn</strong> (โซน α + β) →
+                <span class="math-inline">%α = <span class="frac"><span class="num">97.8 − 90</span><span class="den">97.8 − 18.3</span></span>×100 = <strong>9.8%</strong></span>, <span class="math-inline">%β = <strong>90.2%</strong></span>
+              </div>
+              <p style="margin-bottom:0;"><strong>5.2c) 40%Sn–Pb ที่ 182°C (หา Primary α &amp; Eutectic):</strong> <span class="math-inline">%Primary α = <span class="frac"><span class="num">61.9 − 40</span><span class="den">61.9 − 18.3</span></span>×100 = <strong>50.2%</strong></span>, <span class="math-inline">%Eutectic = <strong>49.8%</strong></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="ch5-react">
+          <h3>5.4 ปฏิกิริยา 3 เฟส &amp; เทคนิคตัว V หงาย/คว่ำ (โจทย์ 5.3 Ti–Ni)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ชื่อปฏิกิริยา</th><th>สมการ (เมื่อเย็นตัว)</th><th>เทคนิคสังเกตรูปทรงกราฟ</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Eutectic</strong></td><td><span class="math-inline"><span class="math-var">L</span> → α + β</span></td><td><span class="tag tag-teal">ตัว V หงาย</span> (บนเป็น L → ล่างเป็นของแข็ง 2 เฟส)</td></tr>
+                <tr><td><strong>Eutectoid</strong></td><td><span class="math-inline">γ → α + β</span></td><td><span class="tag tag-teal">ตัว V หงาย</span> (บนเป็นของแข็ง 1 เฟส → ล่างเป็นของแข็ง 2 เฟส)</td></tr>
+                <tr><td><strong>Peritectic</strong></td><td><span class="math-inline">α + <span class="math-var">L</span> → β</span></td><td><span class="tag tag-amber">ตัว V คว่ำ</span> (บนเป็น L + ของแข็ง → ล่างเป็นของแข็งใหม่ 1 เฟส)</td></tr>
+                <tr><td><strong>Monotectic</strong></td><td><span class="math-inline"><span class="math-var">L</span><sub>1</sub> → α + <span class="math-var">L</span><sub>2</sub></span></td><td><span class="tag tag-teal">ตัว V หงาย</span> (ของเหลว L<sub>1</sub> → ของแข็ง + ของเหลว L<sub>2</sub>)</td></tr>
+                <tr><td><strong>Peritectoid</strong></td><td><span class="math-inline">α + β → γ</span></td><td><span class="tag tag-amber">ตัว V คว่ำ</span> (ของแข็ง 2 เฟส → ของแข็งใหม่ 1 เฟส)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-bottom:0;"><strong>โจทย์ 5.3 (Ti–Ni Intermetallic Compound):</strong> เส้นดิ่งคือสารประกอบเชิงโลหะ (เช่น <span class="chem">TiNi<sub>3</sub>, Ti<sub>2</sub>Ni</span>) ที่ <strong>1304°C</strong> รูปตัว V หงายด้านบนเป็น L → <strong>Eutectic: L → TiNi<sub>3</sub> + (Ni)</strong> | ที่ <strong>765°C</strong> รูปตัว V หงายด้านบนเป็นของแข็ง → <strong>Eutectoid: (βTi) → (αTi) + Ti<sub>2</sub>Ni</strong></p>
+        </div>
+
+        <div class="card" id="ch5-fefec">
+          <h3>5.5 แผนภูมิสมดุล Fe–Fe<sub>3</sub>C แบบเจาะลึก, โจทย์ 5.4 &amp; กราฟ %C กับสมบัติเชิงกล</h3>
+          <ul>
+            <li><strong>เฟสสำคัญ:</strong> <strong>α-Ferrite</strong> (BCC, C max 0.022% ที่ 727°C, อ่อนเหนียว), <strong>γ-Austenite</strong> (FCC, C max 2.14% ที่ 1147°C), <strong>δ-Ferrite</strong> (BCC), <strong>Cementite (Fe<sub>3</sub>C)</strong> (6.70% C แข็งเปราะสุด), <strong>Pearlite</strong> (α + Fe<sub>3</sub>C สลับชั้น) และ <strong>Ledeburite</strong></li>
+            <li><strong>จุดวิกฤต:</strong> Peritectic (1493°C) | Eutectic (<strong>1147°C, 4.30% C</strong>) | Eutectoid (<strong>727°C, 0.76% C</strong>)</li>
+            <li><strong>จำแนกเหล็กกล้า:</strong> Hypoeutectoid (&lt;0.76% C → Proeutectoid α + Pearlite) | Eutectoid (0.76% C → Pearlite 100%) | Hypereutectoid (0.76–2.14% C → Proeutectoid Fe<sub>3</sub>C ขอบเกรน + Pearlite)</li>
+          </ul>
+
+          <!-- SVG 5.3 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภูมิสมดุล Fe-Fe3C และโครงสร้างจุลภาค 3 กลุ่ม">
+              <rect x="0" y="0" width="860" height="305" rx="10" fill="#F8FAFC" />
+              <line x1="75" y1="250" x2="590" y2="250" stroke="#0F172A" stroke-width="1.8" />
+              <line x1="75" y1="250" x2="75" y2="20" stroke="#0F172A" stroke-width="1.8" />
+              <line x1="590" y1="250" x2="590" y2="20" stroke="#0F172A" stroke-width="1.8" />
+              <line x1="245" y1="106" x2="590" y2="106" stroke="#D97706" stroke-width="2.2" />
+              <line x1="82" y1="184" x2="590" y2="184" stroke="#0D9488" stroke-width="2.2" />
+              <polyline points="75,30 410,106 590,48" fill="none" stroke="#0F172A" stroke-width="2.2" />
+              <polyline points="75,30 245,106 142,184 75,148" fill="none" stroke="#4F46E5" stroke-width="2.2" />
+              <polyline points="75,148 82,184 78,250" fill="none" stroke="#0D9488" stroke-width="1.8" />
+              <g font-family="JetBrains Mono" font-size="9.5" fill="#0F172A" text-anchor="end">
+                <text x="69" y="34">1538°C</text><text x="69" y="110" fill="#B45309" font-weight="700">1147°C</text><text x="69" y="152">912°C</text><text x="69" y="188" fill="#0F766E" font-weight="700">727°C</text>
+              </g>
+              <g font-family="Prompt" font-size="11" font-weight="700">
+                <text x="340" y="52" fill="#0F172A">Liquid (L)</text><text x="145" y="122" fill="#3730A3">γ (Austenite)</text><text x="335" y="150" fill="#0F172A">γ + Fe₃C</text><text x="335" y="224" fill="#0F172A">α + Fe₃C</text>
+              </g>
+              <g font-family="JetBrains Mono" font-size="9.5" text-anchor="middle" fill="#0F172A">
+                <text x="75" y="268">0</text><text x="142" y="268" fill="#0F766E" font-weight="700">0.76%</text><text x="245" y="268" fill="#3730A3" font-weight="700">2.14%</text><text x="410" y="268" fill="#B45309" font-weight="700">4.30%</text><text x="580" y="268" font-weight="700">6.70% C</text>
+              </g>
+              <text x="160" y="290" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="10.5" font-weight="700">← Steel (&lt;2.14% C) →</text>
+              <text x="415" y="290" text-anchor="middle" fill="#B45309" font-family="Prompt" font-size="10.5" font-weight="700">← Cast Iron (&gt;2.14% C) →</text>
+
+              <!-- 3 Microstructures -->
+              <g transform="translate(625, 16)">
+                <rect x="0" y="0" width="218" height="84" rx="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4" />
+                <circle cx="42" cy="42" r="28" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5" /><circle cx="33" cy="34" r="10" fill="#475569" /><circle cx="51" cy="50" r="11" fill="#475569" />
+                <text x="82" y="34" fill="#0F766E" font-family="Prompt" font-size="10.5" font-weight="700">Hypoeutectoid</text><text x="82" y="54" fill="#475569" font-family="Sarabun" font-size="10">Proeutectoid α + Pearlite</text>
+              </g>
+              <g transform="translate(625, 110)">
+                <rect x="0" y="0" width="218" height="84" rx="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4" />
+                <circle cx="42" cy="42" r="28" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5" />
+                <g stroke="#0F172A" stroke-width="2"><line x1="20" y1="30" x2="64" y2="30" /><line x1="16" y1="40" x2="68" y2="40" /><line x1="16" y1="50" x2="68" y2="50" /></g>
+                <text x="82" y="34" fill="#0F172A" font-family="Prompt" font-size="10.5" font-weight="700">Eutectoid (0.76%)</text><text x="82" y="54" fill="#475569" font-family="Sarabun" font-size="10">Pearlite 100% (ชั้นสลับ)</text>
+              </g>
+              <g transform="translate(625, 204)">
+                <rect x="0" y="0" width="218" height="84" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" />
+                <circle cx="42" cy="42" r="28" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5" /><path d="M 18 32 L 42 42 L 66 30 M 42 42 L 42 68" fill="none" stroke="#FFFFFF" stroke-width="3" />
+                <text x="82" y="34" fill="#B45309" font-family="Prompt" font-size="10.5" font-weight="700">Hypereutectoid</text><text x="82" y="54" fill="#475569" font-family="Sarabun" font-size="10">Fe₃C ขอบเกรน + Pearlite</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 5.3: แผนภูมิสมดุล Fe–Fe₃C และภาพจำลองโครงสร้างจุลภาค 3 กลุ่ม</div>
+          </div>
+
+          <div class="worked-card">
+            <div class="worked-head"><span>📐 โจทย์ 5.4 (Fe–Fe₃C ครบ 3 แบบ: %Pearlite, %Total Ferrite/Fe₃C &amp; ทำนาย TS)</span><span class="mono" style="font-size:0.78rem;">Ferrite 28 / Pearlite 80 kg/mm²</span></div>
+            <div class="worked-body">
+              <div class="math-block" style="margin:0;">
+                • <strong>5.4a) เหล็กกล้า 0.6% C:</strong> %Pearlite = <span class="frac"><span class="num">0.60 − 0.022</span><span class="den">0.76 − 0.022</span></span> × 100 = <strong>78.3%</strong> | %Proeutectoid α = <strong>21.7%</strong><br />
+                • <strong>5.4b) %Total Ferrite &amp; %Total Fe<sub>3</sub>C (0.6% C):</strong> %Total Fe<sub>3</sub>C = <span class="frac"><span class="num">0.60 − 0.022</span><span class="den">6.70 − 0.022</span></span> × 100 = <strong>8.7%</strong> | %Total α = <strong>91.3%</strong><br />
+                • <strong>5.4c) ทำนาย Tensile Strength:</strong> TS = (<span class="math-var">f</span><sub>α</sub>)(28) + (<span class="math-var">f</span><sub>P</sub>)(80) kg/mm<sup>2</sup><br />
+                &nbsp;&nbsp;→ ที่ 0.4%C (50% α, 50% P): TS = 0.5(28) + 0.5(80) = <strong>54.0 kg/mm<sup>2</sup></strong> | ที่ 0.6%C (21.7% α, 78.3% P): TS ≈ <strong>68.7 kg/mm<sup>2</sup></strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG 5.4 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟความสัมพันธ์ระหว่าง %Carbon กับสมบัติเชิงกล">
+              <rect x="0" y="0" width="860" height="185" rx="10" fill="#F8FAFC" />
+              <line x1="75" y1="150" x2="795" y2="150" stroke="#0F172A" stroke-width="1.8" />
+              <line x1="75" y1="150" x2="75" y2="20" stroke="#0F172A" stroke-width="1.8" />
+              <line x1="470" y1="24" x2="470" y2="150" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="470" y="168" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono" font-size="10.5" font-weight="700">0.8% C (Eutectoid)</text>
+              <path d="M 85 132 Q 450 75 765 30" fill="none" stroke="#4F46E5" stroke-width="2.6" />
+              <text x="755" y="24" text-anchor="end" fill="#3730A3" font-family="Prompt" font-size="10.5" font-weight="700">Hardness (เพิ่มตลอด)</text>
+              <path d="M 85 122 Q 320 60 470 46 Q 620 60 765 96" fill="none" stroke="#DC2626" stroke-width="3" />
+              <circle cx="470" cy="46" r="5" fill="#DC2626" />
+              <text x="645" y="110" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="10" font-weight="700">TS ลดลง (โครงข่าย Fe₃C เปราะตามขอบเกรน)</text>
+              <path d="M 85 38 Q 280 108 765 140" fill="none" stroke="#0D9488" stroke-width="2.6" />
+              <text x="195" y="66" fill="#0F766E" font-family="Prompt" font-size="10.5" font-weight="700">%Elongation (ลดลงตลอด)</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 5.4: ความสัมพันธ์ระหว่าง %Carbon กับสมบัติเชิงกล (เมื่อ %C &gt; 0.8% ค่า TS ลดลงเพราะโครงข่าย Fe₃C ตามขอบเกรน)</div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 5</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">จุดวิกฤต Fe–Fe<sub>3</sub>C</div>
+                <ul>
+                  <li>Eutectoid: <strong>727°C, 0.76% C</strong> | Eutectic: <strong>1147°C, 4.30% C</strong></li>
+                  <li><span class="math-inline">TS = 28<span class="math-var">f</span><sub>α</sub> + 80<span class="math-var">f</span><sub>P</sub> kg/mm<sup>2</sup></span></li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">Pearlite ไม่ใช่เฟส:</span> เป็นโครงสร้างผสม 2 เฟส (α + Fe<sub>3</sub>C) | เฟสที่มี %C สูงสุด = <strong>Cementite (6.70% C)</strong></li>
+                  <li><span class="trap-highlight">Pb–Sn 184°C &amp; 10%Pb–Sn:</span> เช็กอุณหภูมิเทียบ 183°C และเช็กชื่อธาตุบนแกน X เสมอ!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SET 2 DIVIDER -->
+      <div class="set-divider" data-set="set2">
+        <span>📗 ชุดที่ 2: กระบวนการผลิต การอบชุบความร้อน โลหะกลุ่มเหล็ก/นอกกลุ่มเหล็ก และการกัดกร่อน</span>
+        <span class="set-tag">CHAPTERS 6 – 10</span>
+      </div>
+
+      <!-- ==================== CHAPTER 6 ==================== -->
+      <section id="ch6" class="chapter-section" data-set="set2">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 6</div>
+          <div>
+            <h2>กระบวนการผลิตทางโลหการ</h2>
+            <span class="chapter-en">Metal Processing: Steelmaking, Hot/Cold Working, Forming, Casting &amp; 3D Printing</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>6.1 ลำดับขั้นการผลิตเหล็กและเหล็กกล้า (Blast Furnace → BOF/EAF → LF → Continuous Casting)</h3>
+          <ul>
+            <li><strong>Blast Furnace:</strong> แร่เหล็ก (<span class="chem">Fe<sub>2</sub>O<sub>3</sub></span>) + ถ่านโค้ก (<span class="chem">C</span> เป็นเชื้อเพลิง + ตัวรีดิวซ์) + หินปูน (<span class="chem">CaCO<sub>3</sub></span> จับมลทินเป็น Slag) → ได้ <strong>Pig Iron (~4% C)</strong></li>
+            <li><strong>BOF vs EAF → LF:</strong> <strong>BOF</strong> พ่นออกซิเจนลดคาร์บอน (Exothermic) | <strong>EAF</strong> หลอมเศษเหล็กด้วยอาร์กไฟฟ้า (ประหยัดพลังงานกว่า) → <strong>Ladle Furnace (LF)</strong> ไล่กำมะถัน ปรุงส่วนผสม เป่า Ar กวน</li>
+            <li><strong>Continuous Casting:</strong> ได้ 3 รูปทรง: <strong>Slab</strong> (แผ่นหนา), <strong>Bloom</strong> (แท่งใหญ่), <strong>Billet</strong> (แท่งเล็ก)</li>
+          </ul>
+
+          <!-- SVG 6.1 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ผังลำดับขั้นการผลิตเหล็กกล้าและรูปทรง Slab Bloom Billet">
+              <defs><marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A" /></marker></defs>
+              <rect x="0" y="0" width="880" height="230" rx="10" fill="#F8FAFC" />
+              <rect x="16" y="28" width="156" height="114" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" />
+              <rect x="16" y="28" width="156" height="26" rx="10" fill="#0F172A" />
+              <text x="94" y="46" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="11.5" font-weight="600">1. Blast Furnace</text>
+              <text x="94" y="74" text-anchor="middle" fill="#1E293B" font-family="Sarabun" font-size="11">แร่เหล็ก + ถ่านโค้ก</text>
+              <text x="94" y="92" text-anchor="middle" fill="#1E293B" font-family="Sarabun" font-size="11">+ หินปูน (Slag)</text>
+              <rect x="30" y="108" width="128" height="22" rx="5" fill="#FEF3C7" />
+              <text x="94" y="123" text-anchor="middle" fill="#92400E" font-family="Prompt" font-size="10.5" font-weight="700">ได้ Pig Iron (~4% C)</text>
+              <line x1="172" y1="84" x2="206" y2="84" stroke="#0F172A" stroke-width="2" marker-end="url(#arr6)" />
+
+              <rect x="212" y="18" width="156" height="84" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8" />
+              <rect x="212" y="18" width="156" height="24" rx="10" fill="#0D9488" />
+              <text x="290" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="11" font-weight="600">2A. BOF (พ่น O₂)</text>
+              <text x="290" y="62" text-anchor="middle" fill="#1E293B" font-family="Sarabun" font-size="10.5">ลด %C (Exothermic)</text>
+              <text x="290" y="80" text-anchor="middle" fill="#475569" font-family="Sarabun" font-size="10">น้ำเหล็กจาก BF</text>
+
+              <rect x="212" y="116" width="156" height="84" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8" />
+              <rect x="212" y="116" width="156" height="24" rx="10" fill="#4F46E5" />
+              <text x="290" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="11" font-weight="600">2B. EAF (อาร์กไฟฟ้า)</text>
+              <text x="290" y="160" text-anchor="middle" fill="#1E293B" font-family="Sarabun" font-size="10.5">หลอมเศษเหล็ก (Scrap)</text>
+              <text x="290" y="178" text-anchor="middle" fill="#3730A3" font-family="Sarabun" font-size="10">ประหยัดพลังงานกว่า</text>
+
+              <path d="M 368 60 L 394 60 L 394 106 L 410 106" fill="none" stroke="#0F172A" stroke-width="2" marker-end="url(#arr6)" />
+              <path d="M 368 158 L 394 158 L 394 114 L 410 114" fill="none" stroke="#0F172A" stroke-width="2" marker-end="url(#arr6)" />
+
+              <rect x="416" y="56" width="144" height="106" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" />
+              <rect x="416" y="56" width="144" height="24" rx="10" fill="#1E293B" />
+              <text x="488" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="11" font-weight="600">3. Ladle Furnace</text>
+              <text x="488" y="98" text-anchor="middle" fill="#1E293B" font-family="Sarabun" font-size="10.5">• กำจัดกำมะถัน (S)</text>
+              <text x="488" y="116" text-anchor="middle" fill="#1E293B" font-family="Sarabun" font-size="10.5">• เติมธาตุผสม</text>
+              <text x="488" y="134" text-anchor="middle" fill="#1E293B" font-family="Sarabun" font-size="10.5">• เป่า Ar กวนเนื้อ</text>
+
+              <line x1="560" y1="109" x2="594" y2="109" stroke="#0F172A" stroke-width="2" marker-end="url(#arr6)" />
+
+              <rect x="600" y="16" width="264" height="198" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+              <rect x="600" y="16" width="264" height="26" rx="10" fill="#D97706" />
+              <text x="732" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="11.5" font-weight="600">4. Continuous Casting (3 รูปทรง)</text>
+              <g transform="translate(618, 56)"><polygon points="0,14 62,14 76,3 14,3" fill="#CBD5E1" stroke="#0F172A" /><polygon points="0,14 62,14 62,26 0,26" fill="#94A3B8" stroke="#0F172A" /><polygon points="62,14 76,3 76,15 62,26" fill="#64748B" stroke="#0F172A" /><text x="88" y="18" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">Slab (แผ่นหนา)</text></g>
+              <g transform="translate(618, 102)"><polygon points="10,14 48,14 60,3 22,3" fill="#99F6E4" stroke="#0F172A" /><polygon points="10,14 48,14 48,40 10,40" fill="#2DD4BF" stroke="#0F172A" /><polygon points="48,14 60,3 60,29 48,40" fill="#0D9488" stroke="#0F172A" /><text x="88" y="26" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">Bloom (แท่งใหญ่)</text></g>
+              <g transform="translate(618, 160)"><polygon points="18,12 40,12 52,2 30,2" fill="#FDE68A" stroke="#0F172A" /><polygon points="18,12 40,12 40,34 18,34" fill="#FBBF24" stroke="#0F172A" /><polygon points="40,12 52,2 52,24 40,34" fill="#D97706" stroke="#0F172A" /><text x="88" y="24" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">Billet (แท่งเล็ก)</text></g>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 6.1: ผังลำดับขั้นการผลิตเหล็กกล้าและผลิตภัณฑ์ Continuous Casting</div>
+          </div>
+
+          <h3>6.2 Hot Working vs Cold Working &amp; กระบวนการขึ้นรูป</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Hot Working (T &gt; 0.6 T<sub>m</sub>)</th><th>Cold Working (T &lt; 0.3 T<sub>m</sub>)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Recrystallization</strong></td><td><span class="tag tag-teal">เกิด</span> (ได้เกรนใหม่ ไม่เกิด Work hardening)</td><td><span class="tag tag-amber">ไม่เกิด</span> (เกิด Strain hardening เกรนยืดยาว)</td></tr>
+                <tr><td><strong>แรงที่ใช้ &amp; ผิวออกไซด์</strong></td><td>ใช้แรงน้อย แต่<strong>เกิด Oxidation / Scale ที่ผิว</strong></td><td>ใช้แรงมาก <strong>ผิวเรียบ มิติแม่นยำ ไม่เกิด Scale</strong></td></tr>
+                <tr><td><strong>ความแข็งแรง &amp; ความเหนียว</strong></td><td>แข็งแรงต่ำกว่า, <strong>เหนียวสูง</strong></td><td><strong>แข็งแรงสูง</strong>, ความเหนียวต่ำลง</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Forming:</strong> <strong>Forging</strong> (ตีขึ้นรูป แข็งแรงตามแนว Grain flow), <strong>Rolling</strong> (รีดร้อน/เย็น), <strong>Extrusion</strong> (อัดรีดใช้แรงอัด หน้าตัดซับซ้อน), <strong>Drawing</strong> (ดึงลวด/ท่อใช้แรงดึง)</li>
+            <li><strong>Casting:</strong> <strong>Sand Casting</strong> (ถูก ชิ้นใหญ่), <strong>Die Casting</strong> (ฉีดความดันสูง โลหะจุดหลอมต่ำ Al/Mg/Zn ผลิตเยอะ), <strong>Investment Casting</strong> (หล่อขี้ผึ้งหาย ซับซ้อนละเอียด เช่น ใบพัดกังหัน เครื่องประดับ), <strong>Lost Foam</strong></li>
+            <li><strong>Miscellaneous &amp; 3D Printing:</strong> <strong>Powder Metallurgy</strong> (Mixing → Compaction → Sintering), <strong>Welding</strong> (จุดเสี่ยงคือ <strong>Coarse Grain HAZ</strong> เกรนโต+ความเค้นตกค้าง), <strong>Additive Manufacturing</strong> (Powder Bed Fusion)</li>
+          </ul>
+
+          <!-- SVG 6.2 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพแสดงโซนรอยเชื่อมและ Heat Affected Zone">
+              <rect x="0" y="0" width="860" height="185" rx="10" fill="#F8FAFC" />
+              <rect x="30" y="54" width="800" height="96" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6" />
+              <path d="M 255 54 L 285 150 L 575 150 L 605 54 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.2" />
+              <path d="M 320 54 L 348 150 L 512 150 L 540 54 Z" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.6" />
+              <path d="M 360 54 Q 430 26 500 54 L 472 150 L 388 150 Z" fill="#99F6E4" stroke="#0F766E" stroke-width="2" />
+              <text x="140" y="106" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">Base Metal</text>
+              <text x="720" y="106" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">Base Metal</text>
+              <text x="430" y="96" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="11.5" font-weight="700">Weld Metal</text>
+              <line x1="520" y1="74" x2="615" y2="30" stroke="#DC2626" stroke-width="1.5" />
+              <rect x="615" y="12" width="220" height="34" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2" />
+              <text x="725" y="33" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="10.5" font-weight="700">⚠️ Coarse Grain HAZ (เกรนโต เปราะ)</text>
+              <text x="430" y="172" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">← Heat Affected Zone (HAZ) + Weld Zone →</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 6.2: ภาพตัดขวางโซนรอยเชื่อม แสดง Weld Metal, Coarse/Fine HAZ และ Base Metal</div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 6</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">เงื่อนไข &amp; ลำดับที่ต้องจำ</div>
+                <ul>
+                  <li>Hot Working: <span class="math-inline"><span class="math-var">T</span> &gt; 0.6 <span class="math-var">T</span><sub>m</sub></span> | Cold Working: <span class="math-inline"><span class="math-var">T</span> &lt; 0.3 <span class="math-var">T</span><sub>m</sub></span></li>
+                  <li>Powder Metallurgy: <strong>Mixing → Compaction → Sintering</strong></li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">หน้าที่ถ่านโค้กใน BF:</span> เชื้อเพลิง + รีดิวซ์ออกซิเจน (ตัวจับ Slag คือ<strong>หินปูน</strong>!)</li>
+                  <li><span class="trap-highlight">Extrusion vs Drawing:</span> Extrusion ใช้<strong>แรงอัด</strong> | Drawing ใช้<strong>แรงดึง</strong></li>
+                  <li><span class="trap-highlight">ข้อเสีย Hot Working:</span> เกิด <strong>Oxidation / Scale</strong> ที่ผิว</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 7 ==================== -->
+      <section id="ch7" class="chapter-section" data-set="set2">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 7</div>
+          <div>
+            <h2>การอบชุบทางความร้อนของโลหะ</h2>
+            <span class="chapter-en">Heat Treatment of Metals: Ferrous Heat Treatment &amp; Precipitation Hardening</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>7.1 การอบชุบโลหะกลุ่มเหล็ก (6 กระบวนการหลัก)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>กระบวนการ</th><th>อุณหภูมิ &amp; การเย็นตัว</th><th>โครงสร้างที่ได้</th><th>วัตถุประสงค์หลัก</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Stress Relief</strong></td><td>ต่ำกว่า A<sub>1</sub></td><td>ไม่เปลี่ยนโครงสร้างผลึก</td><td>คลายความเค้นตกค้างจากงานขึ้นรูปเย็น/เชื่อม</td></tr>
+                <tr><td><strong>2. Process Annealing</strong></td><td>~600–650°C (&lt; A<sub>1</sub>)</td><td>Recrystallization</td><td>คืนความเหนียวให้ชิ้นงาน Cold Working</td></tr>
+                <tr><td><strong>3. Full Annealing</strong></td><td>เหนือ A<sub>3</sub> หรือ A<sub>1</sub> → <strong>เย็นในเตา</strong></td><td><strong>Coarse Pearlite</strong></td><td>นิ่มและเหนียวมากที่สุด</td></tr>
+                <tr><td><strong>4. Normalizing</strong></td><td>เหนือ A<sub>3</sub> หรือ A<sub>cm</sub> → <strong>เย็นในอากาศ</strong></td><td><strong>Fine Pearlite</strong></td><td>แข็งแรงกว่า Annealing และเกรนสม่ำเสมอ</td></tr>
+                <tr><td><strong>5. Spheroidizing</strong></td><td>ใกล้ A<sub>1</sub> แช่นาน 15–25 ชม.</td><td><strong>Spheroidite</strong> (Fe<sub>3</sub>C เม็ดกลม)</td><td>ลดความแข็งเหล็กคาร์บอนสูงเพื่อกลึงตัดแต่งง่าย</td></tr>
+                <tr><td><strong>6. Quenching &amp; Tempering</strong></td><td>Austenitizing → ชุบเย็นจัด → อบคืนตัว</td><td>Martensite (BCT) → <strong>Tempered Martensite</strong></td><td>ชุบแข็งจัดแต่เปราะ/เค้นสูง → ต้อง <strong>Tempering</strong> ลดเปราะ</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>7.2 การอบชุบโลหะนอกกลุ่มเหล็ก: Precipitation Hardening (Age Hardening)</h3>
+          <p>
+            <strong>เงื่อนไข:</strong> เส้น Solvus เอียงลดลงเมื่ออุณหภูมิลดลง (เช่น <strong>Al–Cu 3–4% Cu</strong> ต่ำกว่าขีดจำกัด 5.65% Cu — <em>ระวังช้อยส์หลอกสลับธาตุ 3% Al–Cu!</em>) ลำดับ 3 ขั้นตอน: <strong>1) Solution Treatment</strong> (เผาละลายเป็น α เฟสเดียวเหนือ Solvus แต่ต่ำกว่า Solidus) → <strong>2) Quenching</strong> (ชุบเย็นเร็วได้ <strong>SSSS</strong>) → <strong>3) Ageing</strong> (บ่มตกตะกอน GP zone → <strong>θ″/θ′ Coherent</strong> แข็งแรงสูงสุด → หากบ่มนานเกินเกิด <strong>Overaging</strong> เฟส θ Incoherent ความแข็งแรงลดลง)
+          </p>
+
+          <!-- SVG 7.1 & 7.2 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟอุณหภูมิ-เวลา Quenching & Tempering กับ Precipitation Hardening และกราฟ Ageing">
+              <rect x="0" y="0" width="880" height="230" rx="10" fill="#F8FAFC" />
+              <!-- Left: Q&T vs Precip -->
+              <rect x="12" y="12" width="420" height="206" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="222" y="31" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">7.1 กราฟ T–Time: Q&amp;T (แดง) vs Precipitation (ม่วง)</text>
+              <line x1="48" y1="196" x2="412" y2="196" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="48" y1="196" x2="48" y2="46" stroke="#0F172A" stroke-width="1.5" />
+              <polyline points="54,192 98,66 168,66 184,192 220,192 246,134 328,134 368,192" fill="none" stroke="#DC2626" stroke-width="2.5" />
+              <polyline points="54,192 98,98 168,98 184,192 220,192 246,158 328,158 368,192" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-dasharray="5,3" />
+              <text x="133" y="58" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="9.5" font-weight="700">Austenitizing (γ)</text>
+              <text x="133" y="92" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="9.5" font-weight="700">Solution (α)</text>
+              <text x="287" y="126" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="9.5" font-weight="700">Tempering</text>
+              <text x="287" y="151" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="9.5" font-weight="700">Ageing (θ″/θ′)</text>
+
+              <!-- Right: Ageing Curve -->
+              <rect x="446" y="12" width="422" height="206" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="657" y="31" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">7.2 กราฟความแข็งแรงตามเวลา Ageing</text>
+              <line x1="484" y1="196" x2="848" y2="196" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="484" y1="196" x2="484" y2="46" stroke="#0F172A" stroke-width="1.5" />
+              <rect x="646" y="50" width="76" height="146" fill="#FEF3C7" opacity="0.65" />
+              <path d="M 492 172 Q 565 162 622 108 Q 684 52 722 84 Q 775 124 838 158" fill="none" stroke="#0D9488" stroke-width="3" />
+              <circle cx="684" cy="74" r="5.5" fill="#D97706" />
+              <text x="684" y="64" text-anchor="middle" fill="#B45309" font-family="Prompt" font-size="10" font-weight="700">★ Peak (Coherent θ″/θ′)</text>
+              <text x="790" y="126" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="10" font-weight="700">Overaging (θ)</text>
+              <text x="844" y="210" text-anchor="end" fill="#475569" font-family="Prompt" font-size="9.5">Log Ageing Time →</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 7.1 &amp; 7.2: กราฟอุณหภูมิ–เวลา Q&amp;T vs Precipitation Hardening และกราฟความแข็งแรงตามเวลา Ageing</div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 7</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">ลำดับขั้นที่ต้องจำแม่น</div>
+                <ul>
+                  <li><strong>Quench &amp; Temper:</strong> Austenitizing → Quench (Martensite) → <strong>Tempering</strong></li>
+                  <li><strong>Precipitation Hardening:</strong> <strong>Solution Treatment → Quenching → Ageing</strong></li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">Precipitation Hardening:</span> เพิ่มความแข็งแรง แต่<strong>อัตราการยืดตัว (%EL) ลดลง</strong></li>
+                  <li><span class="trap-highlight">เลือก Al–Cu:</span> เลือก <strong>3% Cu–Al</strong> (ต่ำกว่า 5.65% Cu) ระวังช้อยส์สลับเป็น 3% Al–Cu!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 8 ==================== -->
+      <section id="ch8" class="chapter-section" data-set="set2">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 8</div>
+          <div>
+            <h2>ประเภทของโลหะกลุ่มเหล็ก</h2>
+            <span class="chapter-en">Classification of Ferrous Alloys: Steels, Stainless Steels &amp; 5 Cast Irons</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>8.1 เหล็กกล้า (&lt; 2.14% C), รหัส AISI/SAE และเหล็กกล้าไร้สนิม (Stainless Steels)</h3>
+          <ul>
+            <li><strong>รหัส AISI/SAE 4 หลัก:</strong> 2 หลักแรกบอกธาตุผสม (<code>10xx</code> = Plain Carbon, <code>41xx</code> = Cr–Mo) | 2 หลักหลังหาร 100 = %C (เช่น <code>1045</code> = 0.45% C, <code>4140</code> = Cr–Mo 0.40% C)</li>
+            <li><strong>กลุ่มเหล็กกล้า:</strong> Low Carbon (&lt;0.25% C เชื่อม/ขึ้นรูปง่าย), HSLA (แข็งแรงสูงเชื่อมง่าย), Medium Carbon (0.25–0.6% C ชุบ Q&amp;T ได้), High Carbon (0.6–1.4% C เครื่องมือตัด/สปริง)</li>
+            <li><strong>Stainless Steels:</strong> เติม <strong>Cr ≥ 11–13 wt.%</strong> สร้างฟิล์ม <span class="chem">Cr<sub>2</sub>O<sub>3</sub></span> ซ่อมแซมตัวเองได้ แบ่ง 4 กลุ่ม: <strong>Austenitic</strong> (304/316 FCC แม่เหล็กดูดไม่ติด), <strong>Ferritic</strong> (430 BCC ดูดติด), <strong>Martensitic</strong> (410/420 BCT ชุบแข็งได้ ดูดติด), <strong>Duplex</strong> (2205 สองเฟส)</li>
+          </ul>
+
+          <h3>8.2 ตารางเปรียบเทียบเหล็กหล่อทั้ง 5 ชนิด (Cast Irons: &gt; 2.14 wt.% C)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ชนิดเหล็กหล่อ</th><th>รูปทรงกราฟไฟต์</th><th>การผลิต / ส่วนผสม</th><th>สมบัติเด่น &amp; การใช้งาน</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Gray Cast Iron</strong></td><td>แผ่นเกล็ด (<strong>Flakes</strong>)</td><td>C 3–3.7%, Si 2–2.6% เย็นช้า</td><td><strong>ซับแรงสั่นสะเทือนดีเยี่ยม</strong> รับแรงอัดสูง เปราะ (ฐานเครื่อง เสื้อสูบ)</td></tr>
+                <tr><td><strong>2. Ductile / Nodular</strong></td><td>ก้อนกลม (<strong>Nodules</strong>)</td><td>เติม <strong>Mg หรือ Ce</strong> ก่อนหล่อ</td><td><strong>เหนียวและแข็งแรงใกล้เคียงเหล็กกล้า</strong> (เฟือง วาล์ว เพลาข้อเหวี่ยง)</td></tr>
+                <tr><td><strong>3. White Cast Iron</strong></td><td><span class="tag tag-red">ไม่มีกราฟไฟต์!</span> (Fe<sub>3</sub>C)</td><td>Si ต่ำ (&lt;1%) เย็นตัวเร็ว</td><td>แข็งทนสึกหรอสูงมาก เปราะจัดกลึงไม่ได้ (ลูกรีด อุปกรณ์ซีเมนต์)</td></tr>
+                <tr><td><strong>4. Malleable Iron</strong></td><td>ก้อนขรุขระ (<strong>Rosettes</strong>)</td><td>นำ<strong>เหล็กหล่อขาว</strong>ไปอบนาน</td><td>เหนียวและแข็งแรงใกล้เคียง Ductile (ข้อต่อท่อ ชิ้นส่วนเครื่องจักร)</td></tr>
+                <tr><td><strong>5. CGI</strong></td><td>ตัวหนอน (<strong>Vermicular</strong>)</td><td>เติม Mg/Ti ควบคุมปริมาณ</td><td>สมบัติกึ่งกลางระหว่าง Gray กับ Ductile (เสื้อสูบดีเซล จานเบรก)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG 8.1 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพจำลองโครงสร้างจุลภาคของเหล็กหล่อทั้ง 5 ชนิด">
+              <rect x="0" y="0" width="880" height="185" rx="10" fill="#F8FAFC" />
+              <g transform="translate(16, 14)"><rect x="0" y="0" width="156" height="114" rx="10" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5" /><g stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M 22 30 Q 45 18 66 36" /><path d="M 88 24 Q 112 38 134 26" /><path d="M 30 72 Q 58 58 82 80" /><path d="M 96 66 Q 118 86 140 76" /></g><text x="78" y="136" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="11" font-weight="700">1. Gray (Flakes)</text></g>
+              <g transform="translate(188, 14)"><rect x="0" y="0" width="156" height="114" rx="10" fill="#E2E8F0" stroke="#0D9488" stroke-width="1.5" /><g fill="#0F172A"><circle cx="38" cy="34" r="10" /><circle cx="108" cy="32" r="9.5" /><circle cx="72" cy="66" r="11" /><circle cx="34" cy="92" r="8.5" /><circle cx="122" cy="88" r="10" /></g><text x="78" y="136" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="11" font-weight="700">2. Ductile (Nodules)</text></g>
+              <g transform="translate(360, 14)"><rect x="0" y="0" width="156" height="114" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5" /><g fill="#475569" opacity="0.82"><ellipse cx="42" cy="34" rx="20" ry="11" /><ellipse cx="112" cy="32" rx="22" ry="10" /><ellipse cx="76" cy="68" rx="26" ry="12" /><ellipse cx="38" cy="94" rx="18" ry="9" /><ellipse cx="118" cy="92" rx="20" ry="10" /></g><text x="78" y="136" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="11" font-weight="700">3. White (ไร้กราฟไฟต์)</text></g>
+              <g transform="translate(532, 14)"><rect x="0" y="0" width="156" height="114" rx="10" fill="#E2E8F0" stroke="#4F46E5" stroke-width="1.5" /><g fill="#0F172A"><polygon points="40,20 46,30 56,28 48,38 54,48 42,44 34,52 34,40 24,34 35,30" /><polygon points="112,22 118,32 128,30 120,40 126,50 114,46 106,54 106,42 96,36 107,32" /><polygon points="74,62 80,72 90,70 82,80 88,90 76,86 68,94 68,82 58,76 69,72" /></g><text x="78" y="136" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="11" font-weight="700">4. Malleable (Rosettes)</text></g>
+              <g transform="translate(704, 14)"><rect x="0" y="0" width="156" height="114" rx="10" fill="#E2E8F0" stroke="#D97706" stroke-width="1.5" /><g stroke="#0F172A" stroke-width="6" stroke-linecap="round" fill="none"><path d="M 26 32 C 36 20, 52 42, 66 28" /><path d="M 94 26 C 110 20, 114 44, 134 36" /><path d="M 30 76 C 48 62, 62 88, 82 72" /><path d="M 98 80 C 112 68, 124 92, 136 80" /></g><text x="78" y="136" text-anchor="middle" fill="#B45309" font-family="Prompt" font-size="11" font-weight="700">5. CGI (Vermicular)</text></g>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 8.1: ภาพจำลองโครงสร้างจุลภาครูปทรงกราฟไฟต์ของเหล็กหล่อทั้ง 5 ชนิด</div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 8</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">ตัวเลขที่ต้องจำ</div>
+                <ul>
+                  <li>Steel &lt; 2.14% C | Cast Iron &gt; 2.14% C</li>
+                  <li>Stainless Steel: เติม <strong>Cr ≥ 11–13%</strong> เกิดฟิล์ม Cr<sub>2</sub>O<sub>3</sub></li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">ไร้กราฟไฟต์:</span> คือ <strong>White Cast Iron</strong> เท่านั้น!</li>
+                  <li><span class="trap-highlight">เติม Mg/Ce:</span> ได้ <strong>Ductile Cast Iron</strong> | <strong>Malleable</strong> ได้จากการอบ<strong>เหล็กหล่อขาว</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 9 ==================== -->
+      <section id="ch9" class="chapter-section" data-set="set2">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 9</div>
+          <div>
+            <h2>ประเภทของโลหะนอกกลุ่มเหล็ก</h2>
+            <span class="chapter-en">Classification of Non-Ferrous Metals: Al, Cu, Mg, Ti &amp; Superalloys</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>9.1 ตารางเปรียบเทียบโลหะนอกกลุ่มเหล็ก 5 กลุ่มหลัก</h3>
+          <p>เหตุผลที่เลือกใช้แทนเหล็กแม้ราคาแพงกว่า: น้ำหนักเบา, ต้านการกัดกร่อนสูง, นำไฟฟ้า/ความร้อนดีเยี่ยม และใช้งานอุณหภูมิสูงจัดได้</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>กลุ่มโลหะ</th><th>ความหนาแน่น &amp; ผลึก</th><th>จุดเด่น &amp; การใช้งาน</th><th>ข้อจำกัดสำคัญ</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Aluminum (Al)</strong></td><td>2.7 g/cm<sup>3</sup> · FCC</td><td>เบา, ฟิล์ม Al<sub>2</sub>O<sub>3</sub>, ดัดขึ้นรูปง่าย (ลูกสูบ, ล้อแม็ก, ฟอยล์)</td><td>จุดหลอมต่ำ (660°C) ไม่เหมาะกับอุณหภูมิสูง (&gt;480°C)</td></tr>
+                <tr><td><strong>2. Copper (Cu)</strong></td><td>8.9 g/cm<sup>3</sup> · FCC</td><td>นำไฟฟ้า/ความร้อนเยี่ยม | <strong>Brass = Cu+Zn</strong>, <strong>Bronze = Cu+Sn/Al/Si</strong></td><td>น้ำหนักมากและไม่เหมาะกับอุณหภูมิสูง</td></tr>
+                <tr><td><strong>3. Magnesium (Mg)</strong></td><td><strong>1.74 g/cm<sup>3</sup></strong> · HCP</td><td><strong>โลหะโครงสร้างเบาที่สุด</strong> นิยม Die Casting (บอดี้กล้อง โน้ตบุ๊ก)</td><td>HCP ขึ้นรูปเย็นยากมาก ต้านกัดกร่อนต่ำในน้ำทะเล</td></tr>
+                <tr><td><strong>4. Titanium (Ti)</strong></td><td>4.51 g/cm<sup>3</sup> · HCP/BCC</td><td>High specific strength, ทนร้อน ~550°C, <strong>Biocompatible</strong> (ข้อต่อเทียม)</td><td>ราคาแพงมาก ไวต่อ O<sub>2</sub>/N<sub>2</sub> ขณะหลอม/เชื่อม</td></tr>
+                <tr><td><strong>5. Superalloys</strong></td><td>~8.4 g/cm<sup>3</sup> · FCC</td><td>ทน Creep &amp; ออกซิเดชันที่ <strong>&gt; 800–1000°C</strong> (ใบพัดกังหันก๊าซ)</td><td>ราคาสูงมากและน้ำหนักมาก</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG 9.1 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 880 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภูมิแท่งคู่เปรียบเทียบความหนาแน่นและอุณหภูมิใช้งานสูงสุด">
+              <rect x="0" y="0" width="880" height="235" rx="10" fill="#F8FAFC" />
+              <rect x="14" y="12" width="415" height="210" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="221" y="33" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="12" font-weight="700">ความหนาแน่น (g/cm³) — ยิ่งน้อยยิ่งเบา</text>
+              <g font-family="Prompt" font-size="10.5" font-weight="600">
+                <text x="96" y="64" text-anchor="end">Mg</text><rect x="104" y="50" width="47" height="18" rx="4" fill="#0D9488" /><text x="157" y="63" fill="#0F766E" font-family="JetBrains Mono" font-size="10">1.74 (เบาสุด!)</text>
+                <text x="96" y="92" text-anchor="end">Al</text><rect x="104" y="78" width="73" height="18" rx="4" fill="#14B8A6" /><text x="183" y="91" fill="#0F766E" font-family="JetBrains Mono" font-size="10">2.70</text>
+                <text x="96" y="120" text-anchor="end">Ti</text><rect x="104" y="106" width="122" height="18" rx="4" fill="#4F46E5" /><text x="232" y="119" fill="#3730A3" font-family="JetBrains Mono" font-size="10">4.51</text>
+                <text x="96" y="148" text-anchor="end">Steel</text><rect x="104" y="134" width="212" height="18" rx="4" fill="#475569" /><text x="322" y="147" fill="#334155" font-family="JetBrains Mono" font-size="10">7.86</text>
+                <text x="96" y="176" text-anchor="end">Superalloys</text><rect x="104" y="162" width="227" height="18" rx="4" fill="#D97706" /><text x="337" y="175" fill="#B45309" font-family="JetBrains Mono" font-size="10">~8.4</text>
+                <text x="96" y="204" text-anchor="end">Cu</text><rect x="104" y="190" width="240" height="18" rx="4" fill="#B45309" /><text x="350" y="203" fill="#92400E" font-family="JetBrains Mono" font-size="10">8.90</text>
+              </g>
+
+              <rect x="444" y="12" width="422" height="210" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="655" y="33" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="12" font-weight="700">อุณหภูมิใช้งานสูงสุดโดยประมาณ (°C)</text>
+              <g font-family="Prompt" font-size="10.5" font-weight="600">
+                <text x="526" y="64" text-anchor="end">Mg</text><rect x="534" y="50" width="54" height="18" rx="4" fill="#94A3B8" /><text x="594" y="63" fill="#475569" font-family="JetBrains Mono" font-size="10">~250°C</text>
+                <text x="526" y="92" text-anchor="end">Al</text><rect x="534" y="78" width="76" height="18" rx="4" fill="#64748B" /><text x="616" y="91" fill="#475569" font-family="JetBrains Mono" font-size="10">~300–350°C</text>
+                <text x="526" y="120" text-anchor="end">Cu</text><rect x="534" y="106" width="87" height="18" rx="4" fill="#B45309" /><text x="627" y="119" fill="#92400E" font-family="JetBrains Mono" font-size="10">~400°C</text>
+                <text x="526" y="148" text-anchor="end">Steel</text><rect x="534" y="134" width="119" height="18" rx="4" fill="#0F172A" /><text x="659" y="147" fill="#0F172A" font-family="JetBrains Mono" font-size="10">~550°C</text>
+                <text x="526" y="176" text-anchor="end">Ti</text><rect x="534" y="162" width="124" height="18" rx="4" fill="#4F46E5" /><text x="664" y="175" fill="#3730A3" font-family="JetBrains Mono" font-size="10">~550–600°C</text>
+                <text x="526" y="204" text-anchor="end">Superalloys</text><rect x="534" y="190" width="235" height="18" rx="4" fill="#DC2626" /><text x="775" y="203" fill="#B91C1C" font-family="JetBrains Mono" font-size="10">1000°C+</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 9.1: เปรียบเทียบความหนาแน่น (g/cm³) และอุณหภูมิใช้งานสูงสุด (°C)</div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 9</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">คู่จำชิ้นงานสำคัญ</div>
+                <ul>
+                  <li>ลูกสูบรถยนต์/ล้อแม็ก = <strong>Al</strong> | บอดี้กล้อง = <strong>Mg</strong> | ข้อต่อเทียม = <strong>Ti</strong> | ใบพัดกังหันก๊าซ = <strong>Superalloys</strong></li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">Mg vs Al:</span> Mg เบากว่า Al จริง แต่<strong>ไม่ได้แข็งแรงหรือต้านกัดกร่อนดีกว่า Al</strong>!</li>
+                  <li><span class="trap-highlight">Brass vs Bronze:</span> Brass = Cu + Zn | Bronze = Cu + Sn/Al/Si</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 10 ==================== -->
+      <section id="ch10" class="chapter-section" data-set="set2">
+        <div class="chapter-header">
+          <div class="chapter-badge">บทที่ 10</div>
+          <div>
+            <h2>การกัดกร่อนในโลหะและการป้องกัน</h2>
+            <span class="chapter-en">Corrosion of Metals: Electrochemical Cell, 8 Forms &amp; Cathodic Protection</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>10.1 เซลล์กัลวานิก (4 องค์ประกอบ) &amp; Standard EMF Series</h3>
+          <p>
+            <strong>องค์ประกอบ 4 ส่วนที่ขาดไม่ได้:</strong> 1) <strong>Anode</strong> (Oxidation เสีย e<sup>−</sup> ผุกร่อน: <span class="chem">M → M<sup>n+</sup> + ne<sup>−</sup></span>) 2) <strong>Cathode</strong> (Reduction รับ e<sup>−</sup> ไม่ผุ) 3) ส่วนเชื่อมต่อทางไฟฟ้า 4) สารละลายอิเล็กโทรไลต์ |
+            <strong>ลำดับ Active (ผุก่อน) → Noble:</strong> <strong>Mg → Al → Zn → Cr → Fe → Ni → Sn → Pb → H<sub>2</sub> → Cu → Ag → Pt → Au</strong>
+          </p>
+
+          <!-- SVG 10.1 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กลไกเซลล์กัลวานิกการเกิดสนิมเหล็กบนหยดน้ำ">
+              <rect x="0" y="0" width="860" height="198" rx="10" fill="#F8FAFC" />
+              <rect x="90" y="124" width="680" height="56" rx="6" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8" />
+              <text x="155" y="158" fill="#0F172A" font-family="Prompt" font-size="11.5" font-weight="700">แผ่นเหล็ก (Fe)</text>
+              <path d="M 210 124 Q 430 14 650 124 Z" fill="#E0F2FE" fill-opacity="0.82" stroke="#0284C7" stroke-width="2" />
+              <text x="430" y="42" text-anchor="middle" fill="#0369A1" font-family="Prompt" font-size="11" font-weight="700">หยดน้ำ (Electrolyte)</text>
+              <path d="M 380 124 Q 430 152 480 124 Z" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.6" />
+              <text x="430" y="114" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="11" font-weight="700">Anode (O₂ ต่ำ): Fe → Fe²⁺ + 2e⁻</text>
+              <ellipse cx="322" cy="102" rx="34" ry="11" fill="#D97706" opacity="0.85" /><text x="322" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="9.5" font-weight="700">สนิม Fe(OH)₃</text>
+              <ellipse cx="538" cy="102" rx="34" ry="11" fill="#D97706" opacity="0.85" /><text x="538" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="9.5" font-weight="700">สนิม Fe(OH)₃</text>
+              <path d="M 405 156 L 270 156 L 270 128" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5,3" />
+              <path d="M 455 156 L 590 156 L 590 128" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5,3" />
+              <text x="200" y="80" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="10.5" font-weight="700">Cathode (O₂ สูง)</text>
+              <text x="660" y="80" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="10.5" font-weight="700">Cathode (O₂ สูง)</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 10.1: กลไกเซลล์กัลวานิกการเกิดสนิมเหล็กบนหยดน้ำ</div>
+          </div>
+
+          <h3>10.2 ชนิดของการกัดกร่อน 8 รูปแบบ + ความเสียหายจากไฮโดรเจน</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>รูปแบบการกัดกร่อน</th><th>กลไก &amp; ลักษณะความเสียหาย</th><th>ตัวอย่างที่พบบ่อย</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Uniform</strong></td><td>กัดกร่อนสม่ำเสมอทั่วผิว สูญเสียเนื้อโลหะรวมมากที่สุด</td><td>สนิมเหล็กกล้าคาร์บอนต่ำ</td></tr>
+                <tr><td><strong>2. Galvanic</strong></td><td>โลหะต่างชนิดสัมผัสกัน (<strong>Anode เล็ก + Cathode ใหญ่ = ผุรุนแรงมาก!</strong>)</td><td>หมุดเหล็กบนแผ่นทองแดง</td></tr>
+                <tr><td><strong>3. Crevice</strong></td><td>กัดกร่อนในซอกแคบ จุดอับอากาศที่ O<sub>2</sub> ต่ำกว่าภายนอก</td><td>ใต้ปะเก็น หัวน็อต รอยทับซ้อน</td></tr>
+                <tr><td><strong>4. Pitting</strong></td><td>กัดกร่อนแบบ<strong>รูเข็มลึกแนวดิ่ง</strong> ตรวจพบยาก ร้ายแรงมาก</td><td>สเตนเลสในน้ำทะเล (คลอไรด์ Cl<sup>−</sup>)</td></tr>
+                <tr><td><strong>5. Intergranular</strong></td><td>กัดกร่อนตามขอบเกรน (ภาวะ <strong>Sensitization</strong> เกิด Cr<sub>23</sub>C<sub>6</sub>)</td><td>แนวข้างรอยเชื่อมสเตนเลส</td></tr>
+                <tr><td><strong>6. Selective Leaching</strong></td><td>ชะละลายธาตุที่ Active กว่าออก เหลือเนื้อพรุน</td><td><strong>Dezincification</strong> ในทองเหลือง</td></tr>
+                <tr><td><strong>7. Erosion Corrosion</strong></td><td>กัดกร่อนร่วมกับการขัดสีของของไหลความเร็วสูง</td><td>ท่อส่งของเหลว ข้องอ วาล์ว</td></tr>
+                <tr><td><strong>8. Stress Corrosion (SCC)</strong></td><td>แตกร้าวจาก <strong>แรงดึง (Tensile) + สิ่งแวดล้อมเฉพาะ</strong></td><td>ทองเหลือง+แอมโมเนีย / สเตนเลส+Cl<sup>−</sup></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Hydrogen Damage (3 รูปแบบ):</strong> (1) <strong>Hydrogen Blistering</strong> (โป่งพองจากก๊าซ H<sub>2</sub>) (2) <strong>Hydrogen Embrittlement</strong> (แตกเปราะเฉียบพลัน) (3) <strong>Decarburization</strong> (H ดึง C ออกเกิด CH<sub>4</sub> ที่อุณหภูมิสูง)</p>
+
+          <!-- SVG 10.2 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เปรียบเทียบ Pitting, Crevice และ Erosion Corrosion">
+              <rect x="0" y="0" width="860" height="175" rx="10" fill="#F8FAFC" />
+              <g transform="translate(16, 12)"><rect x="0" y="0" width="264" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" /><text x="132" y="20" text-anchor="middle" fill="#B91C1C" font-family="Prompt" font-size="11" font-weight="700">Pitting Corrosion</text><rect x="24" y="60" width="216" height="62" fill="#CBD5E1" stroke="#0F172A" /><line x1="24" y1="60" x2="120" y2="60" stroke="#0D9488" stroke-width="3.5" /><line x1="144" y1="60" x2="240" y2="60" stroke="#0D9488" stroke-width="3.5" /><path d="M 120 60 L 116 108 Q 132 118 148 108 L 144 60 Z" fill="#FCA5A5" stroke="#DC2626" /><text x="132" y="48" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-size="10" font-weight="700">Cl⁻ ทำลายฟิล์ม</text><text x="132" y="140" text-anchor="middle" fill="#475569" font-family="Sarabun" font-size="10">รูเข็มลึกแนวดิ่ง</text></g>
+              <g transform="translate(298, 12)"><rect x="0" y="0" width="264" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" /><text x="132" y="20" text-anchor="middle" fill="#B45309" font-family="Prompt" font-size="11" font-weight="700">Crevice Corrosion</text><rect x="24" y="88" width="216" height="36" fill="#CBD5E1" stroke="#0F172A" /><rect x="70" y="48" width="124" height="34" rx="4" fill="#64748B" stroke="#0F172A" /><text x="132" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="10">หัวน็อต / ปะเก็น</text><rect x="82" y="82" width="100" height="12" fill="#FCA5A5" stroke="#DC2626" /><text x="132" y="140" text-anchor="middle" fill="#475569" font-family="Sarabun" font-size="10">ซอกอับ O₂ ต่ำ (Anode)</text></g>
+              <g transform="translate(580, 12)"><rect x="0" y="0" width="264" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" /><text x="132" y="20" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="11" font-weight="700">Erosion Corrosion</text><path d="M 40 44 L 145 44 Q 208 44 208 106 L 208 124 L 165 124 L 165 104 Q 165 86 145 86 L 40 86 Z" fill="#E0F2FE" stroke="#0F172A" stroke-width="1.8" /><path d="M 162 46 Q 202 52 206 94" fill="none" stroke="#DC2626" stroke-width="4" stroke-dasharray="4,2" /><path d="M 55 65 L 142 65 Q 186 65 186 110" fill="none" stroke="#4F46E5" stroke-width="2" /><text x="132" y="140" text-anchor="middle" fill="#475569" font-family="Sarabun" font-size="10">ของไหลความเร็วสูงขัดสีข้องอ</text></g>
+            </svg>
+            <div class="diagram-caption">แผนภาพ 10.2: เปรียบเทียบ Pitting, Crevice และ Erosion Corrosion</div>
+          </div>
+
+          <h3>10.3 การป้องกันการกัดกร่อน &amp; Cathodic Protection</h3>
+          <p>
+            <strong>5 แนวทาง:</strong> Materials Selection, Design, Environmental Control (Inhibitors), <strong>Coatings</strong> (<strong>Galvanized / Anodic Coating:</strong> Zn Active กว่า Fe ถ้ารอยขีดข่วนทะลุ Zn ยังปกป้องเหล็กได้ ต่างจาก <strong>Tinplate / Cathodic Coating:</strong> Sn Noble กว่า Fe ถ้ารอยขีดข่วนทะลุ เหล็กจะผุทะลุเร็วมาก!) และ <strong>Cathodic Protection</strong> (1. Sacrificial Anode ใช้แท่ง Mg/Zn, 2. Impressed Current จ่ายไฟ DC ขั้วลบเข้าท่อเหล็ก)
+          </p>
+
+          <!-- SVG 10.3 -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 860 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ระบบ Cathodic Protection แบบ Sacrificial Anode และ Impressed Current">
+              <rect x="0" y="0" width="860" height="198" rx="10" fill="#F8FAFC" />
+              <rect x="14" y="12" width="408" height="174" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+              <text x="218" y="32" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="11.5" font-weight="700">(a) Sacrificial Anode (แอโนดเสียสละ)</text>
+              <rect x="28" y="78" width="380" height="98" rx="6" fill="#FEF3C7" opacity="0.65" />
+              <rect x="74" y="102" width="46" height="52" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.5" /><text x="97" y="128" text-anchor="middle" fill="#991B1B" font-family="Prompt" font-size="10.5" font-weight="700">Mg/Zn</text>
+              <circle cx="305" cy="128" r="24" fill="#CBD5E1" stroke="#0F172A" stroke-width="2" /><circle cx="305" cy="128" r="15" fill="#FFFFFF" stroke="#0F172A" />
+              <text x="305" y="166" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="10" font-weight="700">ท่อเหล็ก (Cathode ไม่ผุ)</text>
+              <polyline points="97,102 97,54 305,54 305,104" fill="none" stroke="#0F172A" stroke-width="2" />
+              <text x="201" y="48" text-anchor="middle" fill="#0F766E" font-family="Prompt" font-size="10" font-weight="700">e⁻ ไหลจาก Mg → ท่อเหล็ก</text>
+
+              <rect x="438" y="12" width="408" height="174" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5" />
+              <text x="642" y="32" text-anchor="middle" fill="#3730A3" font-family="Prompt" font-size="11.5" font-weight="700">(b) Impressed Current (ICCP — จ่ายไฟ DC)</text>
+              <rect x="452" y="78" width="380" height="98" rx="6" fill="#FEF3C7" opacity="0.65" />
+              <rect x="596" y="42" width="94" height="28" rx="6" fill="#4F46E5" /><text x="643" y="60" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="10" font-weight="700">DC Power</text>
+              <rect x="502" y="102" width="44" height="52" rx="4" fill="#475569" stroke="#0F172A" /><text x="524" y="130" text-anchor="middle" fill="#FFFFFF" font-family="Prompt" font-size="9.5" font-weight="700">Anode+</text>
+              <circle cx="742" cy="128" r="24" fill="#CBD5E1" stroke="#0F172A" stroke-width="2" /><circle cx="742" cy="128" r="15" fill="#FFFFFF" stroke="#0F172A" />
+              <text x="742" y="166" text-anchor="middle" fill="#0F172A" font-family="Prompt" font-size="10" font-weight="700">ท่อเหล็ก (Cathode −)</text>
+              <polyline points="524,102 524,56 596,56" fill="none" stroke="#DC2626" stroke-width="2" />
+              <polyline points="690,56 742,56 742,104" fill="none" stroke="#0D9488" stroke-width="2" />
+            </svg>
+            <div class="diagram-caption">แผนภาพ 10.3: ระบบ Cathodic Protection เปรียบเทียบ (a) Sacrificial Anode กับ (b) Impressed Current</div>
+          </div>
+        </div>
+
+        <div class="exam-trap-box">
+          <div class="exam-trap-header"><span>⚠️ สรุปสูตร + จุดหลอกในข้อสอบ Choice</span><span class="pill">บทที่ 10</span></div>
+          <div class="exam-trap-body">
+            <div class="trap-grid">
+              <div>
+                <div class="trap-col-title">หลักการจำ EMF &amp; ICCP</div>
+                <ul>
+                  <li><strong>Anode = Oxidation (เสีย e<sup>−</sup>, ผุ)</strong> | <strong>Cathode = Reduction (รับ e<sup>−</sup>, ไม่ผุ)</strong></li>
+                  <li>ICCP ต่อ<strong>ขั้วลบ (−)</strong> เข้าโครงสร้างเหล็ก</li>
+                </ul>
+              </div>
+              <div>
+                <div class="trap-col-title">จุดหลอกในข้อสอบ Choice</div>
+                <ul>
+                  <li><span class="trap-highlight">Area Ratio อันตรายสุด:</span> <strong>Anode เล็ก + Cathode ใหญ่</strong> ผุกร่อนรุนแรงมาก</li>
+                  <li><span class="trap-highlight">Galvanized (Zn) vs Tinplate (Sn):</span> ขูดเป็นรอย <strong>Zn ยังกันสนิมได้</strong> แต่ <strong>Sn เร่งให้เหล็กผุทะลุเร็วขึ้น!</strong></li>
+                  <li><span class="trap-highlight">SCC:</span> ต้องมี <strong>แรงดึง (Tensile) + สิ่งแวดล้อมเฉพาะ</strong> พร้อมกัน</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="กลับขึ้นด้านบน" title="กลับขึ้นด้านบน">↑</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const progressFill = document.getElementById('progressFill');
+      const backToTop = document.getElementById('backToTop');
+      const sidebar = document.getElementById('sidebar');
+      const openDrawerBtn = document.getElementById('openDrawerBtn');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const printBtn = document.getElementById('printBtn');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('.chapter-section');
+      const setDividers = document.querySelectorAll('.set-divider');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const navGroups = document.querySelectorAll('[data-group]');
+
+      // 1. Display Mode Filter (All 1-10 / Set 1: 1-5 / Set 2: 6-10)
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+
+          sections.forEach(function (sec) {
+            const set = sec.getAttribute('data-set');
+            sec.classList.toggle('hidden', mode !== 'all' && set !== mode);
+          });
+          setDividers.forEach(function (div) {
+            const set = div.getAttribute('data-set');
+            div.classList.toggle('hidden', mode !== 'all' && set !== mode);
+          });
+          navGroups.forEach(function (item) {
+            const grp = item.getAttribute('data-group');
+            item.style.display = (mode === 'all' || grp === mode) ? '' : 'none';
+          });
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(handleScroll, 120);
+        });
+      });
+
+      // 2. Reading Progress Bar & Scroll-Spy
+      function handleScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+        if (progressFill) progressFill.style.width = pct + '%';
+        if (backToTop) backToTop.classList.toggle('show', scrollTop > 350);
+
+        let currentId = '';
+        sections.forEach(function (sec) {
+          if (sec.classList.contains('hidden')) return;
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 150) currentId = sec.id;
+        });
+
+        if (!currentId) {
+          const firstVisible = Array.from(sections).find(function (s) { return !s.classList.contains('hidden'); });
+          if (firstVisible) currentId = firstVisible.id;
+        }
+
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('data-section') === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 3. Mobile Drawer
+      function closeDrawer() {
+        if (sidebar) sidebar.classList.remove('open');
+        if (drawerBackdrop) drawerBackdrop.classList.remove('open');
+      }
+      if (openDrawerBtn) {
+        openDrawerBtn.addEventListener('click', function () {
+          if (sidebar) sidebar.classList.add('open');
+          if (drawerBackdrop) drawerBackdrop.classList.add('open');
+        });
+      }
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+      if (sidebar) {
+        sidebar.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            if (window.innerWidth <= 1024) closeDrawer();
+          });
+        });
+      }
+
+      // 4. Print / Back to Top
+      if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+      if (backToTop) backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  </script>
+</body>
+</html>
